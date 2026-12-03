@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pansir-category" content="寫作">
+<meta name="pansir-type" content="筆記">
+<title>C3.1.1 重組句子・記敘文｜潘SIR中文教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-text-primary:#1a1a1a;--color-text-secondary:#555;
+  --color-background-primary:#ffffff;--color-background-secondary:#f5f5f3;
+  --color-border-tertiary:rgba(0,0,0,0.1);
+  --border-radius-md:8px;--border-radius-lg:12px;
+  --purple:#6b5ca5;--purple-bg:#efecf8;
+  --teal:#2f8a84;--teal-bg:#e5f3f1;
+  --coral:#c96f53;--coral-bg:#fbebe5;
+  --amber:#b7832a;--amber-bg:#fbf1de;
+  --pink:#b65a7d;--pink-bg:#f8e8ef;
+  --blue:#3d6a96;--blue-bg:#e6eef7;
+  --green:#3f8a55;--green-bg:#e7f3ea;
+  --red:#b54848;--red-bg:#f8e6e6;
+  --hero-bg:#E8D5C8;--hero-fg:46,26,18;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-text-primary:#ececea;--color-text-secondary:#b3b3ae;
+    --color-background-primary:#1f2023;--color-background-secondary:#151618;
+    --color-border-tertiary:rgba(255,255,255,0.12);
+    --purple:#b2a6e8;--purple-bg:#2b2840;--teal:#7ccfc6;--teal-bg:#1d3532;
+    --coral:#f0a48b;--coral-bg:#3d2620;--amber:#e8bd6a;--amber-bg:#3a2f1a;
+    --pink:#eda3c0;--pink-bg:#3c2430;--blue:#93b8e0;--blue-bg:#1e2c3c;
+    --green:#8fd0a0;--green-bg:#1d3324;--red:#ef9a9a;--red-bg:#3c2121;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-background-secondary);color:var(--color-text-primary);font-family:'Noto Sans TC',sans-serif;font-size:15px;line-height:1.8}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+b{font-weight:700}
+.small{font-size:13px;color:var(--color-text-secondary)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:rgb(var(--hero-fg));border-radius:var(--border-radius-lg);padding:38px 34px 30px;margin-bottom:18px;
+  background-image:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232E1A12' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M20 60c0-11 9-20 20-20s20 9 20 20M40 60c0-6 4-10 10-10s10 4 10 10M60 60c0-11 9-20 20-20s20 9 20 20M80 60c0-6 4-10 10-10'/%3E%3Cpath d='M-20 120c0-11 9-20 20-20s20 9 20 20M20 120c0-11 9-20 20-20s20 9 20 20M60 0c0 11-9 20-20 20M100 120c0-11 9-20 20-20'/%3E%3C/g%3E%3C/svg%3E"),
+   radial-gradient(circle at 92% 10%,rgba(255,255,255,.45),transparent 45%)}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(var(--hero-fg),.12);box-shadow:inset 0 0 0 18px rgba(255,255,255,.12)}
+.hero-tag{display:inline-block;border:1px solid rgba(var(--hero-fg),.3);color:rgba(var(--hero-fg),.65);border-radius:999px;padding:2px 14px;font-size:13px;letter-spacing:2px}
+.hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:36px;margin:14px 0 4px;color:rgb(var(--hero-fg));letter-spacing:2px}
+.hero .sub{font-size:15px;color:rgba(var(--hero-fg),.75)}
+.hero p{margin:14px 0 0;font-size:13px;color:rgba(var(--hero-fg),.5);letter-spacing:1px}
+
+/* toc */
+.toc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.toc-title{grid-column:1/-1;font-family:'Noto Serif TC',serif;font-weight:700;font-size:17px;margin-bottom:6px}
+.toc-item{display:flex;gap:10px;color:var(--color-text-primary);text-decoration:none;padding:4px 6px;border-radius:6px;font-size:14px}
+.toc-item:hover{background:var(--color-background-secondary)}
+.toc-num{color:var(--coral);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* section header */
+.section-header{display:flex;align-items:center;gap:12px;background:var(--color-background-primary);border-left:6px solid var(--coral);border-radius:var(--border-radius-lg);padding:14px 18px;margin:34px 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.section-header.practice{border-left-color:var(--teal)}
+.sh-icon{font-size:24px}
+.sh-title{flex:1;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px}
+.sh-chap{font-size:11.5px;letter-spacing:2px;color:var(--color-text-secondary)}
+
+/* cards */
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px 20px;margin:0 0 14px;font-size:14px;line-height:1.8}
+.card p{margin:6px 0}
+.card-title{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--purple)}
+.dot.purple{background:var(--purple)}.dot.teal{background:var(--teal)}.dot.coral{background:var(--coral)}.dot.amber{background:var(--amber)}.dot.pink{background:var(--pink)}.dot.blue{background:var(--blue)}.dot.green{background:var(--green)}.dot.red{background:var(--red)}
+
+/* example */
+.example-box{background:var(--purple-bg);border-left:4px solid var(--purple);border-radius:var(--border-radius-md);padding:10px 14px;margin:10px 0}
+.example-box.teal{background:var(--teal-bg);border-color:var(--teal)}
+.example-box.coral{background:var(--coral-bg);border-color:var(--coral)}
+.example-box.amber{background:var(--amber-bg);border-color:var(--amber)}
+.example-box.pink{background:var(--pink-bg);border-color:var(--pink)}
+.example-label{font-size:12.5px;font-weight:700;color:var(--color-text-secondary);margin-bottom:3px}
+.example-text{font-size:14.5px}
+
+/* alert */
+.alert{display:flex;gap:10px;border-radius:var(--border-radius-md);padding:10px 14px;margin:10px 0}
+.alert-icon{font-size:18px;line-height:1.5}
+.alert-label{font-weight:700;font-size:13px}
+.alert-text{font-size:14px}
+.alert.tip{background:var(--blue-bg)}.alert.tip .alert-label{color:var(--blue)}
+.alert.warn{background:var(--red-bg)}.alert.warn .alert-label{color:var(--red)}
+.alert.success{background:var(--green-bg)}.alert.success .alert-label{color:var(--green)}
+.alert.amber{background:var(--amber-bg)}.alert.amber .alert-label{color:var(--amber)}
+
+/* compare */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.compare-card{border-radius:var(--border-radius-md);padding:10px 14px;border:1px solid}
+.compare-card.bad{background:var(--red-bg);border-color:rgba(181,72,72,.3)}
+.compare-card.good{background:var(--green-bg);border-color:rgba(63,138,85,.3)}
+.cc-label{font-weight:700;font-size:13px}
+.compare-card.bad .cc-label{color:var(--red)}.compare-card.good .cc-label{color:var(--green)}
+.cc-text{font-size:15px;margin:4px 0}
+.cc-note{font-size:12.5px;color:var(--color-text-secondary)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.flow-step{flex:1 1 120px;background:var(--teal-bg);border-radius:var(--border-radius-md);padding:8px 10px;font-size:13.5px;text-align:center}
+.flow-step b{display:block;color:var(--teal);font-size:14px}
+.flow-arrow{align-self:center;color:var(--teal);font-weight:700}
+
+/* keyword */
+.keyword-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kw{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px}
+.kw-word{font-family:'Noto Serif TC',serif;font-weight:700;font-size:17px;color:var(--coral)}
+.kw-def{font-size:14px}
+
+/* formula */
+.formula{background:#2e3a40;color:#f6efe6;border-radius:var(--border-radius-md);padding:12px 16px;margin:12px 0;text-align:center;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15.5px;letter-spacing:1px;line-height:1.9}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--color-border-tertiary);padding:6px 10px;vertical-align:top}
+.tbl th{background:var(--color-background-secondary);text-align:left}
+.c{white-space:nowrap;text-align:center!important}
+
+/* sentence builder */
+.build{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.blk{border-radius:10px;padding:6px 12px 7px;font-size:16px;font-weight:700;text-align:center;line-height:1.3;border:1.5px solid}
+.blk small{display:block;font-size:11px;font-weight:500;opacity:.75;min-height:13px}
+.blk.who{background:var(--coral-bg);border-color:var(--coral);color:var(--coral)}
+.blk.do{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+.blk.adj{background:var(--pink-bg);border-color:var(--pink);color:var(--pink)}
+.blk.when{background:var(--amber-bg);border-color:var(--amber);color:var(--amber)}
+.blk.where{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.blk.how{background:var(--purple-bg);border-color:var(--purple);color:var(--purple)}
+.blk.pun{background:var(--color-background-secondary);border-color:var(--color-border-tertiary);color:var(--color-text-primary)}
+.plus{font-weight:700;color:var(--color-text-secondary)}
+
+/* punct */
+.punct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.pg{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.pg-mark{font-size:34px;font-weight:900;color:var(--coral);line-height:1.2}
+.pg-name{font-weight:700}
+.pg-use{font-size:12.5px;color:var(--color-text-secondary)}
+.pg-eg{font-size:13.5px;margin-top:4px}
+
+/* six elements */
+.six{margin:12px 0}
+.six-row{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.six-card{flex:1 1 140px;max-width:200px;border-radius:12px;padding:10px;text-align:center;line-height:1.5}
+.six-card small{display:block;font-size:12px;color:var(--color-text-secondary)}
+.six-card.bg{background:var(--blue-bg)}.six-card.bg b{color:var(--blue)}
+.six-card.ev{background:var(--coral-bg)}.six-card.ev b{color:var(--coral)}
+.six-ic{font-size:22px}
+.six-arrow{color:var(--coral);font-weight:700}
+
+/* passage */
+.passage,.essay{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 20px;margin:10px 0;font-family:'Noto Serif TC',serif;font-size:15.5px;line-height:2}
+.qbox .passage{background:var(--color-background-secondary)}
+.p-title{text-align:center;font-weight:700;font-size:17px;margin-bottom:6px}
+.passage p,.essay p{margin:6px 0;text-indent:0}
+.pnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;font-family:'Noto Sans TC',sans-serif;margin-right:8px;vertical-align:2px}
+.hl-low{text-decoration:underline wavy var(--blue);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.hl-high{text-decoration:underline var(--coral);text-underline-offset:5px;text-decoration-thickness:2px}
+.rep{color:var(--coral)}
+u.fill{text-decoration:none;border-bottom:2px solid var(--amber);padding:0 2px;color:var(--amber);font-weight:700}
+.essay p{text-indent:2em}
+
+/* svg curve */
+.curve{width:100%;height:auto;color:var(--color-text-primary);margin:6px 0 4px}
+
+/* bars */
+.bars{margin:10px 0}
+.bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13.5px}
+.bar-lab{width:3em;font-weight:700}
+.bar{height:16px;border-radius:8px}
+.bar.s{width:18%;background:var(--blue)}
+.bar.l{width:52%;background:var(--coral)}
+.bar-note{color:var(--color-text-secondary);flex:1}
+
+/* tags */
+.tag{display:inline-block;font-size:11px;font-family:'Noto Sans TC',sans-serif;border-radius:4px;padding:0 5px;margin:0 3px 0 1px;color:#fff;vertical-align:2px;line-height:1.6}
+.t1{background:var(--amber)}.t2{background:var(--blue)}.t3{background:var(--coral)}.t4{background:var(--teal)}
+
+/* exercise */
+.qsub{font-weight:700;font-size:15px;margin:6px 0 10px;padding-left:10px;border-left:3px solid var(--teal)}
+.qbox{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-left:4px solid var(--amber);border-radius:var(--border-radius-md);padding:12px 16px;margin:0 0 10px;font-size:15px;position:relative}
+.qbox.compact{padding:8px 16px}
+.qn{font-weight:700;color:var(--amber);margin-right:6px}
+.mark{float:right;font-size:12.5px;color:var(--color-text-secondary)}
+.line{border-bottom:1px solid #9a9a9a;height:32px}
+.blank{display:inline-block;min-width:90px;border-bottom:1px solid #9a9a9a;font-size:12px;color:var(--color-text-secondary);text-align:center;margin:0 3px;line-height:1.4}
+.blank.l{min-width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--amber-bg);border:1px solid rgba(183,131,42,.35);border-radius:8px;padding:2px 10px;font-size:15px}
+.chip.p{background:var(--color-background-secondary);border-color:var(--color-border-tertiary);font-weight:700;min-width:30px;text-align:center}
+.boxes{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0;font-size:15.5px}
+.bx{display:inline-flex;align-items:center;gap:4px}
+.sq{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid #777;border-radius:3px;font-size:13px;font-weight:700}
+.sq.f{color:var(--coral);border-color:var(--coral)}
+.line-filled{border-bottom:1px solid #9a9a9a;padding:2px 4px;color:var(--coral);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:6px 0}
+.wordbank{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--color-background-primary);border:1.5px dashed var(--amber);border-radius:var(--border-radius-md);padding:10px 16px;margin:0 0 12px;font-size:15px}
+.wordbank b{color:var(--amber)}
+.match{width:100%;border-collapse:separate;border-spacing:0 10px;margin:6px 0;font-size:15px}
+.match th{font-size:12px;color:var(--color-text-secondary);font-weight:500;text-align:center}
+.match td{text-align:center;padding:4px 6px;white-space:nowrap}
+.m-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--color-text-secondary);vertical-align:middle;margin:0 6px}
+.match td:first-child .m-dot.l,.match td:last-child .m-dot.r{visibility:hidden}
+.outline{width:100%;border-collapse:collapse;margin:6px 0;font-size:14.5px}
+.outline th,.outline td{border:1px solid var(--color-border-tertiary);padding:8px 10px;vertical-align:top}
+.outline th{background:var(--teal-bg);color:var(--teal);width:4.5em}
+
+/* answers */
+.ans-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-bg);border-radius:var(--border-radius-md);padding:8px 14px;margin:0 0 14px;font-size:13px;color:var(--color-text-secondary)}
+.ans-wrap{margin-top:10px}
+.ans-btn{font:inherit;font-size:12.5px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:3px 14px;cursor:pointer}
+.ans-btn.on{background:var(--green);color:#fff}
+.ans{background:var(--green-bg);border-left:4px solid var(--green);border-radius:var(--border-radius-md);padding:10px 14px;margin:8px 0 0;font-size:14px}
+.ans-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:1px;margin-right:6px}
+.ans .essay{background:var(--color-background-primary);margin:8px 0}
+
+/* toolbar */
+.toolbar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tb-menu{display:none;flex-direction:column;gap:6px;align-items:flex-end}
+.toolbar.open .tb-menu{display:flex}
+.tb-btn{font:inherit;font-size:13px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary);border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tb-btn.primary{background:#2f5f6e;color:#fff;border-color:#2f5f6e}
+.ans-bar .tb-btn{box-shadow:none;padding:4px 14px}
+
+@media (max-width:600px){
+  .toc,.compare-grid,.punct-grid{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .match td{font-size:13.5px;padding:3px 2px}
+  .m-dot{margin:0 2px}
+}
+
+@media print{
+  @page{margin:12mm 10mm}
+  body{background:white;color:#1a1a1a}
+  .wrap{max-width:100%;padding:0}
+  .toc{display:none}
+  a{color:inherit;text-decoration:none}
+  .card,.qbox,.example-box,.alert,.formula,.passage,.compare-grid,.six{page-break-inside:avoid}
+  .section-header{page-break-before:always;page-break-after:avoid;box-shadow:none}
+  .section-header.first{page-break-before:auto}
+  .hero{page-break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section-divider,.qsub{page-break-after:avoid}
+  .formula,.blk,.chip,.pnum,.tag,.six-card,.bar,.kw,.example-box,.alert,.compare-card,.pg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar,.ans-bar,.ans-btn{display:none!important}
+  .ans-wrap{margin-top:6px}
+  body.print-student .ans-wrap{display:none!important}
+  body.print-teacher .ans{display:block!important}
+  .ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== 圖像化元素 ===== */
+.illu{display:block;width:100%;height:auto;margin:12px auto;color:var(--color-text-primary)}
+.illu.narrow{max-width:640px}
+.illu.comic{max-width:820px}
+.fs-ic{display:block;font-size:22px;line-height:1.3}
+.lk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.lk-col{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.lk-h{font-weight:700;font-size:14px;margin-bottom:6px;text-align:center}
+.lk-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.lk-a{border-radius:8px;padding:3px 10px;font-weight:700;font-size:15px;border:1.5px solid;white-space:nowrap}
+.lk-a.pink{background:var(--pink-bg);border-color:var(--pink);color:var(--pink)}
+.lk-a.purple{background:var(--purple-bg);border-color:var(--purple);color:var(--purple)}
+.lk-arr{color:var(--color-text-secondary)}
+.lk-b{display:flex;align-items:center;gap:6px;background:var(--color-background-primary);border-radius:8px;padding:3px 10px;border:1px solid var(--color-border-tertiary)}
+.lk-b small{font-size:11.5px;color:var(--color-text-secondary)}
+.lk-ic{font-size:20px}
+.face{width:74px;height:auto;display:block;margin:0 auto}
+.face-lab{font-size:12px;color:var(--color-text-secondary);margin-bottom:2px}
+.pause{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;margin:16px 0 10px;padding-top:14px;font-size:17px}
+.ps{background:var(--teal-bg);border-radius:8px;padding:4px 12px}
+.ps-mark{position:relative;font-weight:900;color:var(--coral);font-size:20px;padding:0 4px}
+.ps-bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:700;background:var(--coral);color:#fff;border-radius:10px;padding:1px 8px;margin-bottom:4px}
+.ps-mark.end .ps-bub{background:var(--blue)}
+.feel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.feel span{display:flex;align-items:center;gap:6px;background:var(--amber-bg);border-radius:999px;padding:3px 14px 3px 6px;font-size:14.5px}
+.feel i{font-style:normal;font-size:22px}
+.p-illu{display:block;width:104px;height:auto;margin:0 auto 2px}
+.passage::after{content:"";display:block;clear:both}
+.illu.pairs{max-width:430px}
+@media (max-width:600px){.lk-grid{grid-template-columns:1fr}}
+@media print{.illu,.lk-grid,.pause,.feel,.p-illu,.face{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <div class="hero-tag">寫作教學筆記</div>
+  <h1>重組句子・記敘文</h1>
+  <div class="sub">小三中文專科　C3.1.1</div>
+  <p>潘SIR中文教室編撰</p>
+</div>
+<nav class="toc"><div class="toc-title">目錄</div><a class="toc-item" href="#s1"><span class="toc-num">01</span>教學一　重組句子：先找誰，再排次序</a><a class="toc-item" href="#s2"><span class="toc-num">02</span>練習一　配詞成句</a><a class="toc-item" href="#s3"><span class="toc-num">03</span>練習二　重組句子（已有標點）</a><a class="toc-item" href="#s4"><span class="toc-num">04</span>教學二　替句子加上標點</a><a class="toc-item" href="#s5"><span class="toc-num">05</span>練習三　重組句子並加上標點</a><a class="toc-item" href="#s6"><span class="toc-num">06</span>練習四　重組句子：方格排序（一）</a><a class="toc-item" href="#s7"><span class="toc-num">07</span>練習五　重組句子：方格排序（二）</a><a class="toc-item" href="#s8"><span class="toc-num">08</span>教學三　記敘文的六大要素</a><a class="toc-item" href="#s9"><span class="toc-num">09</span>練習六　松鼠哥哥和櫻桃</a><a class="toc-item" href="#s10"><span class="toc-num">10</span>練習七　閱讀理解：城城的生日</a><a class="toc-item" href="#s11"><span class="toc-num">11</span>教學四　寫好一篇記敘文</a><a class="toc-item" href="#s12"><span class="toc-num">12</span>練習八　選詞成文</a><a class="toc-item" href="#s13"><span class="toc-num">13</span>練習九　分析範文</a><a class="toc-item" href="#s14"><span class="toc-num">14</span>寫作任務　記一次家庭日</a></nav>
+<div class="section-header first" id="s1"><div class="sh-icon">🧩</div><div class="sh-title">教學一　重組句子：先找誰，再排次序</div><div class="sh-chap">CHAPTER 01</div></div>
+<div class="card"><div class="card-title"><span class="dot purple"></span>重組句子要做甚麼</div>
+<p>重組句子題把一個句子拆成幾組詞語，並打亂了次序。我們要把詞語重新排列，組成<b>通順</b>、意思<b>完整</b>的句子。</p>
+<svg class="illu" viewBox="0 0 780 200" role="img" aria-label="把打亂的詞語重新排列成句子"><defs><marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c96f53"/></marker></defs><g transform="translate(30,28) rotate(-8)"><rect width="94" height="38" rx="8" fill="#e6eef7" stroke="#3d6a96" stroke-width="1.6"/><text x="47.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#3d6a96">在病房裏</text></g><g transform="translate(160,22) rotate(7)"><rect width="94" height="38" rx="8" fill="#e5f3f1" stroke="#2f8a84" stroke-width="1.6"/><text x="47.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#2f8a84">照顧病人</text></g><g transform="translate(52,98) rotate(6)"><rect width="76" height="38" rx="8" fill="#f8e8ef" stroke="#b65a7d" stroke-width="1.6"/><text x="38.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#b65a7d">溫柔的</text></g><g transform="translate(178,112) rotate(-7)"><rect width="58" height="38" rx="8" fill="#fbebe5" stroke="#c96f53" stroke-width="1.6"/><text x="29.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#c96f53">護士</text></g><g transform="translate(120,150) rotate(10)"><rect width="40" height="38" rx="8" fill="#f1f1ef" stroke="#777777" stroke-width="1.6"/><text x="20.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#777777">。</text></g><text x="335" y="80" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">重新排列</text><path d="M300 98 H362" stroke="#c96f53" stroke-width="3" fill="none" marker-end="url(#arA)"/><g transform="translate(392,78) rotate(0)"><rect width="76" height="38" rx="8" fill="#f8e8ef" stroke="#b65a7d" stroke-width="1.6"/><text x="38.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#b65a7d">溫柔的</text></g><g transform="translate(474,78) rotate(0)"><rect width="58" height="38" rx="8" fill="#fbebe5" stroke="#c96f53" stroke-width="1.6"/><text x="29.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#c96f53">護士</text></g><g transform="translate(538,78) rotate(0)"><rect width="94" height="38" rx="8" fill="#e6eef7" stroke="#3d6a96" stroke-width="1.6"/><text x="47.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#3d6a96">在病房裏</text></g><g transform="translate(638,78) rotate(0)"><rect width="94" height="38" rx="8" fill="#e5f3f1" stroke="#2f8a84" stroke-width="1.6"/><text x="47.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#2f8a84">照顧病人</text></g><g transform="translate(738,78) rotate(0)"><rect width="40" height="38" rx="8" fill="#f1f1ef" stroke="#777777" stroke-width="1.6"/><text x="20.0" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="#777777">。</text></g><text x="575" y="150" text-anchor="middle" font-size="15" fill="currentColor">溫柔的護士在病房裏照顧病人。</text><text x="575" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">通順、意思完整</text></svg>
+<div class="compare-grid">
+  <div class="compare-card bad"><div class="cc-label">✗ 次序錯了</div><div class="cc-text">在病房裏護士溫柔的照顧病人。</div><div class="cc-note">讀起來不通順，「溫柔的」放錯了位置。</div></div>
+  <div class="compare-card good"><div class="cc-label">✓ 次序對了</div><div class="cc-text">溫柔的護士在病房裏照顧病人。</div><div class="cc-note">「溫柔的」放在「護士」前面，句子清楚交代了誰、在哪裏、做甚麼。</div></div>
+</div></div>
+<div class="card"><div class="card-title"><span class="dot teal"></span>句子的主幹：誰＋做甚麼</div>
+<p>每個句子都有兩個最重要的部分：<b>誰</b>（或甚麼東西），以及<b>做甚麼</b>（或怎麼樣）。重組句子時，先找出這兩部分。</p>
+<div class="build">
+  <div class="blk who"><small>誰</small>小狗</div><div class="plus">＋</div><div class="blk do"><small>做甚麼</small>打滾</div>
+</div>
+<p>其他詞語用來把句子說得更清楚，可以逐一加上去：</p>
+<div class="build multi">
+  <div class="blk when"><small>甚麼時候</small>黃昏時，</div>
+  <div class="blk adj"><small>怎樣的</small>頑皮的</div>
+  <div class="blk who"><small>誰</small>小狗</div>
+  <div class="blk where"><small>在哪裏</small>在草地上</div>
+  <div class="blk how"><small>怎樣地</small>開心地</div>
+  <div class="blk do"><small>做甚麼</small>打滾</div>
+  <div class="blk pun"><small>標點</small>。</div>
+</div>
+<div class="formula">甚麼時候 → 怎樣的 → 誰 → 在哪裏 → 怎樣地 → 做甚麼</div>
+<p class="small">這是最常見的次序。句子不一定六個部分齊全，有哪幾個部分，就按這個次序排列。「甚麼時候」也可以放在「誰」的後面，例如：小狗黃昏時在草地上打滾。</p></div>
+<div class="card"><div class="card-title"><span class="dot amber"></span>看「的」和「地」，找出詞語的位置</div>
+<div class="lk-grid"><div class="lk-col"><div class="lk-h">「的」＋人或東西</div><div class="lk-row"><span class="lk-a pink">紅色的</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">🎒</span><b>書包</b><small>東西</small></span></div><div class="lk-row"><span class="lk-a pink">勇敢的</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">👮</span><b>警察</b><small>人</small></span></div><div class="lk-row"><span class="lk-a pink">爸爸做的</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">🍲</span><b>晚餐</b><small>東西</small></span></div></div><div class="lk-col"><div class="lk-h">「地」＋動作</div><div class="lk-row"><span class="lk-a purple">慢慢地</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">🚶</span><b>走</b><small>動作</small></span></div><div class="lk-row"><span class="lk-a purple">大聲地</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">🎤</span><b>唱歌</b><small>動作</small></span></div><div class="lk-row"><span class="lk-a purple">仔細地</span><span class="lk-arr">➜</span><span class="lk-b"><span class="lk-ic">🔍</span><b>觀察</b><small>動作</small></span></div></div></div>
+<div class="alert tip"><div class="alert-icon">💡</div><div><div class="alert-label">做題技巧</div><div class="alert-text">看見「……的」，就找一個表示人或東西的詞語放在它後面；看見「……地」，就找一個表示動作的詞語放在它後面。</div></div></div>
+<div class="alert amber"><div class="alert-icon">📌</div><div><div class="alert-label">留意</div><div class="alert-text">有些詞語以「的」字開頭，例如「的書包」。這時前面要接一個說明它的詞語：哥哥新買<b>的書包</b>。</div></div></div></div>
+<div class="card"><div class="card-title"><span class="dot coral"></span>「把」字句</div>
+<p>有「把」字的句子，次序是固定的：</p>
+<div class="build multi">
+  <div class="blk who"><small>誰</small>姐姐</div><div class="blk pun"><small></small>把</div>
+  <div class="blk where"><small>甚麼東西</small>衣服</div><div class="blk do"><small>怎樣處理</small>摺得整整齊齊</div>
+</div>
+<div class="example-box coral"><div class="example-label">再看兩例</div><div class="example-text">媽媽<b>把</b>湯煮好了。　弟弟<b>把</b>玩具放回箱子裏。</div></div></div>
+<div class="card"><div class="card-title"><span class="dot blue"></span>成對使用的詞語：關聯詞</div>
+<p>有些詞語要成對使用，叫做<b>關聯詞</b>。重組時，前一個詞語放在前面，後一個詞語放在後面。</p>
+<svg class="illu pairs" viewBox="0 0 432 240" role="img" aria-label="關聯詞前後配對"><rect x="21" y="57" width="54" height="30" rx="7" fill="#c96f53" fill-opacity=".14" stroke="#c96f53" stroke-width="1.4"/><rect x="237" y="57" width="30" height="30" rx="7" fill="#2f8a84" fill-opacity=".14" stroke="#2f8a84" stroke-width="1.4"/><text x="36.0" y="78" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">如</text><text x="60.0" y="78" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">果</text><text x="84.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">明</text><text x="108.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">天</text><text x="132.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">天</text><text x="156.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">晴</text><text x="180.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">，</text><text x="204.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">我</text><text x="228.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">們</text><text x="252.0" y="78" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">就</text><text x="276.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">去</text><text x="300.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">郊</text><text x="324.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">遊</text><text x="348.0" y="78" text-anchor="middle" font-size="20" fill="currentColor">。</text><path d="M48.0 54 Q 150.0 16 252.0 54" fill="none" stroke="#b7832a" stroke-width="2" stroke-dasharray="5 4"/><circle cx="48.0" cy="54" r="3.5" fill="#b7832a"/><circle cx="252.0" cy="54" r="3.5" fill="#b7832a"/><text x="150.0" y="32" text-anchor="middle" font-size="12" fill="#b7832a">一對</text><rect x="21" y="131" width="54" height="30" rx="7" fill="#c96f53" fill-opacity=".14" stroke="#c96f53" stroke-width="1.4"/><rect x="189" y="131" width="54" height="30" rx="7" fill="#2f8a84" fill-opacity=".14" stroke="#2f8a84" stroke-width="1.4"/><text x="36.0" y="152" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">因</text><text x="60.0" y="152" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">為</text><text x="84.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">天</text><text x="108.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">氣</text><text x="132.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">很</text><text x="156.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">冷</text><text x="180.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">，</text><text x="204.0" y="152" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">所</text><text x="228.0" y="152" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">以</text><text x="252.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">我</text><text x="276.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">穿</text><text x="300.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">上</text><text x="324.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">了</text><text x="348.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">外</text><text x="372.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">套</text><text x="396.0" y="152" text-anchor="middle" font-size="20" fill="currentColor">。</text><path d="M48.0 128 Q 132.0 90 216.0 128" fill="none" stroke="#b7832a" stroke-width="2" stroke-dasharray="5 4"/><circle cx="48.0" cy="128" r="3.5" fill="#b7832a"/><circle cx="216.0" cy="128" r="3.5" fill="#b7832a"/><text x="132.0" y="106" text-anchor="middle" font-size="12" fill="#b7832a">一對</text><rect x="69" y="205" width="54" height="30" rx="7" fill="#c96f53" fill-opacity=".14" stroke="#c96f53" stroke-width="1.4"/><rect x="213" y="205" width="30" height="30" rx="7" fill="#2f8a84" fill-opacity=".14" stroke="#2f8a84" stroke-width="1.4"/><text x="36.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">姐</text><text x="60.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">姐</text><text x="84.0" y="226" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">不</text><text x="108.0" y="226" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">但</text><text x="132.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">會</text><text x="156.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">唱</text><text x="180.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">歌</text><text x="204.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">，</text><text x="228.0" y="226" text-anchor="middle" font-size="20" fill="currentColor" font-weight="700">還</text><text x="252.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">會</text><text x="276.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">跳</text><text x="300.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">舞</text><text x="324.0" y="226" text-anchor="middle" font-size="20" fill="currentColor">。</text><path d="M96.0 202 Q 162.0 164 228.0 202" fill="none" stroke="#b7832a" stroke-width="2" stroke-dasharray="5 4"/><circle cx="96.0" cy="202" r="3.5" fill="#b7832a"/><circle cx="228.0" cy="202" r="3.5" fill="#b7832a"/><text x="162.0" y="180" text-anchor="middle" font-size="12" fill="#b7832a">一對</text></svg>
+<table class="tbl">
+<tr><th class="c">前面用</th><th class="c">後面用</th><th>例句</th></tr>
+<tr><td class="c">因為</td><td class="c">所以</td><td><b>因為</b>天氣很冷，<b>所以</b>我穿上了外套。</td></tr>
+<tr><td class="c">如果</td><td class="c">就</td><td><b>如果</b>明天天晴，我們<b>就</b>去郊遊。</td></tr>
+<tr><td class="c">即使</td><td class="c">也</td><td><b>即使</b>下雨，我<b>也</b>會準時上學。</td></tr>
+<tr><td class="c">雖然</td><td class="c">但是／仍然</td><td>他<b>雖然</b>很累，<b>仍然</b>堅持溫習。</td></tr>
+<tr><td class="c">不但</td><td class="c">還</td><td>姐姐<b>不但</b>會唱歌，<b>還</b>會跳舞。</td></tr>
+<tr><td class="c">既</td><td class="c">又</td><td>這個蘋果<b>既</b>香甜<b>又</b>爽脆。</td></tr>
+<tr><td class="c">一邊</td><td class="c">一邊</td><td>弟弟<b>一邊</b>吃飯<b>一邊</b>看電視。</td></tr>
+<tr><td class="c">每當</td><td class="c">就</td><td><b>每當</b>我聽到這首歌，心情<b>就</b>變得很好。</td></tr>
+</table></div>
+<div class="card"><div class="card-title"><span class="dot green"></span>重組句子四步法</div>
+<div class="flow">
+  <div class="flow-step"><span class="fs-ic">🔍</span><b>第一步</b>找出「誰」</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><span class="fs-ic">🏃</span><b>第二步</b>找出「做甚麼」</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><span class="fs-ic">🧩</span><b>第三步</b>把其餘詞語按次序加進去</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><span class="fs-ic">🗣️</span><b>第四步</b>讀一遍，不通順就再調整</div>
+</div>
+<div class="example-box"><div class="example-label">示範：坐在／做功課／妹妹／認真地／窗前</div><div class="example-text">
+①誰？<b>妹妹</b>　②做甚麼？<b>做功課</b>　③在哪裏？<b>坐在窗前</b>；怎樣地？<b>認真地</b><br>
+④讀一遍：妹妹坐在窗前認真地做功課。✓</div></div>
+<div class="alert warn"><div class="alert-icon">⚠</div><div><div class="alert-label">常見錯處</div><div class="alert-text">漏用了某組詞語，或者把同一組詞語用了兩次。排好後要數一數，所用詞語的數目必須跟題目相同。</div></div></div></div>
+<div class="section-header practice" id="s2"><div class="sh-icon">✏️</div><div class="sh-title">練習一　配詞成句</div><div class="sh-chap">CHAPTER 02</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">用直線把四欄詞語連起來，每組配成五個句子。（每組10分，共20分）</div>
+<div class="qbox"><span class="mark">（10分）</span><b>A組</b><table class="match"><tr><th>怎樣的</th><th>誰／甚麼</th><th>在哪裏</th><th>做甚麼</th></tr><tr><td><span class="m-dot l"></span>美麗的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>小貓<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在屋頂上<span class="m-dot r"></span></td><td><span class="m-dot l"></span>採花蜜<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>可愛的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>圖畫<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在花叢中<span class="m-dot r"></span></td><td><span class="m-dot l"></span>追逐<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>活潑的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>蜜蜂<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在畫廊中<span class="m-dot r"></span></td><td><span class="m-dot l"></span>曬太陽<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>盡責的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>小朋友<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在課室裏<span class="m-dot r"></span></td><td><span class="m-dot l"></span>展出<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>勤勞的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>班長<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在公園裏<span class="m-dot r"></span></td><td><span class="m-dot l"></span>維持秩序<span class="m-dot r"></span></td></tr></table><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1）美麗的圖畫在畫廊中展出。<br>（2）可愛的小貓在屋頂上曬太陽。<br>（3）活潑的小朋友在公園裏追逐。<br>（4）盡責的班長在課室裏維持秩序。<br>（5）勤勞的蜜蜂在花叢中採花蜜。<br><span class="small">「可愛的」和「活潑的」可以互換，即答「活潑的小貓」「可愛的小朋友」亦可。<br>評分：每句2分。</span></div></div></div>
+<div class="qbox"><span class="mark">（10分）</span><b>B組</b><table class="match"><tr><th>怎樣的</th><th>誰／甚麼</th><th>在哪裏</th><th>做甚麼</th></tr><tr><td><span class="m-dot l"></span>熊熊的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>猴子<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在廚房裏<span class="m-dot r"></span></td><td><span class="m-dot l"></span>替病人看病<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>慈祥的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>稻穗<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在山林中<span class="m-dot r"></span></td><td><span class="m-dot l"></span>隨風搖擺<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>頑皮的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>大火<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在診所裏<span class="m-dot r"></span></td><td><span class="m-dot l"></span>跳來跳去<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>專業的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>醫生<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在田野上<span class="m-dot r"></span></td><td><span class="m-dot l"></span>燃燒<span class="m-dot r"></span></td></tr><tr><td><span class="m-dot l"></span>金黃色的<span class="m-dot r"></span></td><td><span class="m-dot l"></span>婆婆<span class="m-dot r"></span></td><td><span class="m-dot l"></span>在樹枝間<span class="m-dot r"></span></td><td><span class="m-dot l"></span>煮飯<span class="m-dot r"></span></td></tr></table><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1）熊熊的大火在山林中燃燒。<br>（2）慈祥的婆婆在廚房裏煮飯。<br>（3）頑皮的猴子在樹枝間跳來跳去。<br>（4）專業的醫生在診所裏替病人看病。<br>（5）金黃色的稻穗在田野上隨風搖擺。<br><span class="small">評分：每句2分。</span></div></div></div>
+<div class="section-header practice" id="s3"><div class="sh-icon">✏️</div><div class="sh-title">練習二　重組句子（已有標點）</div><div class="sh-chap">CHAPTER 03</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">把下列詞語及標點重新排列，組成通順的句子，寫在橫線上。（每題2分，共20分）</div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">1.</span><div class="chips"><span class="chip">石油</span><span class="chip">一個</span><span class="chip">國家</span><span class="chip">資源</span><span class="chip">是</span><span class="chip">經濟</span><span class="chip">的</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>石油是一個國家的經濟資源。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">2.</span><div class="chips"><span class="chip">美麗的</span><span class="chip">一幅</span><span class="chip">把</span><span class="chip">天空</span><span class="chip">染成</span><span class="chip">圖畫</span><span class="chip">彩霞</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>彩霞把天空染成一幅美麗的圖畫。<br><span class="small">「把」字句：誰（彩霞）＋把＋甚麼（天空）＋怎樣處理（染成……）。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">3.</span><div class="chips"><span class="chip">現實</span><span class="chip">的</span><span class="chip">面對</span><span class="chip">人</span><span class="chip">勇敢</span><span class="chip">必能</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>勇敢的人必能面對現實。<br><span class="small">「勇敢的」說明是怎樣的「人」。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">4.</span><div class="chips"><span class="chip">合力</span><span class="chip">我們</span><span class="chip">把</span><span class="chip">拉起來</span><span class="chip">大營幕</span><span class="chip">帶來</span><span class="chip">的</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>我們合力把帶來的大營幕拉起來。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span><div class="chips"><span class="chip">一邊</span><span class="chip">弟弟</span><span class="chip">唱歌</span><span class="chip">洗澡</span><span class="chip">喜歡</span><span class="chip">一邊</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>弟弟喜歡一邊洗澡一邊唱歌。<br><span class="small">寫成「一邊唱歌一邊洗澡」亦可。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span><div class="chips"><span class="chip">精神</span><span class="chip">科學家</span><span class="chip">具有</span><span class="chip">一個</span><span class="chip">想成為</span><span class="chip">必須</span><span class="chip">尋根究底的</span><span class="chip p">，</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>想成為一個科學家，必須具有尋根究底的精神。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span><div class="chips"><span class="chip">因為</span><span class="chip">下大雨</span><span class="chip">運動會</span><span class="chip">學校的</span><span class="chip">延期了</span><span class="chip p">，</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>因為下大雨，學校的運動會延期了。<br><span class="small">先寫原因（因為……），再寫結果。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span><div class="chips"><span class="chip">東張西望</span><span class="chip">好像</span><span class="chip">甚麼人</span><span class="chip">哥哥</span><span class="chip">站在</span><span class="chip">心急地</span><span class="chip">在等</span><span class="chip">學校門外</span><span class="chip p">，</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>哥哥站在學校門外心急地東張西望，好像在等甚麼人。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span><div class="chips"><span class="chip">你們</span><span class="chip">一起合作</span><span class="chip">這個</span><span class="chip">即使</span><span class="chip">搬不動</span><span class="chip">兩個人</span><span class="chip">也</span><span class="chip">箱子</span><span class="chip p">，</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>即使你們兩個人一起合作，也搬不動這個箱子。<br><span class="small">「即使」放在前半句，「也」放在後半句。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span><div class="chips"><span class="chip">雖然</span><span class="chip">他</span><span class="chip">仍然</span><span class="chip">腳受了傷</span><span class="chip">堅持</span><span class="chip">跑完全程</span><span class="chip p">，</span><span class="chip p">。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>他雖然腳受了傷，仍然堅持跑完全程。<br><span class="small">寫成「雖然他腳受了傷，仍然堅持跑完全程。」亦可。</span></div></div></div>
+<div class="section-header" id="s4"><div class="sh-icon">🔤</div><div class="sh-title">教學二　替句子加上標點</div><div class="sh-chap">CHAPTER 04</div></div>
+<div class="card"><div class="card-title"><span class="dot purple"></span>句末用哪個標點</div>
+<div class="punct-grid">
+  <div class="pg"><svg class="face" viewBox="0 0 84 80" role="img" aria-label="平穩地說完"><circle cx="40" cy="40" r="30" fill="#e6eef7" stroke="#3d6a96" stroke-width="2"/><circle cx="30" cy="36" r="3.2" fill="#3d6a96"/><circle cx="50" cy="36" r="3.2" fill="#3d6a96"/><path d="M29 52 H51" stroke="#3d6a96" stroke-width="2.6" stroke-linecap="round"/></svg><div class="face-lab">平穩地說完</div><div class="pg-mark">。</div><div class="pg-name">句號</div><div class="pg-use">說明一件事</div><div class="pg-eg">妹妹每天都喝牛奶。</div></div>
+  <div class="pg"><svg class="face" viewBox="0 0 84 80" role="img" aria-label="想知道答案"><circle cx="40" cy="40" r="30" fill="#fbf1de" stroke="#b7832a" stroke-width="2"/><circle cx="30" cy="38" r="3.2" fill="#b7832a"/><circle cx="50" cy="38" r="3.2" fill="#b7832a"/><path d="M24 28 Q30 22 36 27" stroke="#b7832a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="40" cy="54" r="4" fill="none" stroke="#b7832a" stroke-width="2.4"/><text x="70" y="22" font-size="20" font-weight="900" fill="#b7832a">?</text></svg><div class="face-lab">想知道答案</div><div class="pg-mark">？</div><div class="pg-name">問號</div><div class="pg-use">發問，要對方回答</div><div class="pg-eg">你今天吃了早餐嗎？</div></div>
+  <div class="pg"><svg class="face" viewBox="0 0 84 80" role="img" aria-label="感受很強烈"><circle cx="40" cy="40" r="30" fill="#fbebe5" stroke="#c96f53" stroke-width="2"/><circle cx="30" cy="36" r="4.4" fill="#c96f53"/><circle cx="50" cy="36" r="4.4" fill="#c96f53"/><path d="M27 48 Q40 66 53 48 Z" fill="#c96f53"/><path d="M68 12 L66 30" stroke="#c96f53" stroke-width="3.4" stroke-linecap="round"/><circle cx="65" cy="37" r="2" fill="#c96f53"/></svg><div class="face-lab">感受很強烈</div><div class="pg-mark">！</div><div class="pg-name">感歎號</div><div class="pg-use">表達強烈的感受</div><div class="pg-eg">今天的天氣真好啊！</div></div>
+</div>
+<div class="alert tip"><div class="alert-icon">💡</div><div><div class="alert-label">看字找標點</div><div class="alert-text">句子在發問，例如有「嗎」「怎麼」「去不去」，多數用問號；句子有「太……了」「好……啊」「真……啊」，表達強烈的感受，多數用感歎號。</div></div></div>
+<div class="alert warn"><div class="alert-icon">⚠</div><div><div class="alert-label">留意</div><div class="alert-text">句子有「甚麼」不一定是問句。「爸爸好像在找甚麼東西。」只是說明一件事，要用句號。</div></div></div></div>
+<div class="card"><div class="card-title"><span class="dot teal"></span>句子中間的逗號（，）</div>
+<p>句子較長，或者分成前後兩部分，中間需要停頓時，就用逗號。</p>
+<div class="pause"><span class="ps">放學後</span><span class="ps-mark"><span class="ps-bub">停一停</span>，</span><span class="ps">我和同學到操場踢足球</span><span class="ps-mark end"><span class="ps-bub">說完了</span>。</span></div>
+<table class="tbl">
+<tr><th class="c">情況</th><th>例句</th></tr>
+<tr><td class="c">時間放在句首</td><td>放學後<b>，</b>我和同學到操場踢足球。</td></tr>
+<tr><td class="c">用關聯詞連接前後兩部分</td><td>如果明天天晴<b>，</b>我們就去郊遊。</td></tr>
+<tr><td class="c">先後發生的兩件事</td><td>吃過早餐<b>，</b>我便背起書包上學去。</td></tr>
+</table>
+<div class="alert amber"><div class="alert-icon">📌</div><div><div class="alert-label">提醒</div><div class="alert-text">如果題目同時給了「，」和「。」，表示句子分成前後兩部分：逗號放在中間，句號放在句末。</div></div></div></div>
+<div class="card"><div class="card-title"><span class="dot coral"></span>方格題的做法</div>
+<p>有些題目在每組詞語前有一個方格。先在方格內寫上次序數字（1、2、3……），再把整個句子抄在橫線上。</p>
+<div class="example-box coral"><div class="example-label">示範</div><div class="example-text">
+<div class="boxes demo"><span class="bx"><span class="sq f">3</span>美味的</span><span class="bx"><span class="sq f">1</span>媽媽</span><span class="bx"><span class="sq f">4</span>蛋糕</span><span class="bx"><span class="sq f">2</span>做了一個</span><span class="bx"><span class="sq f">5</span>。</span></div>
+<div class="line-filled">媽媽做了一個美味的蛋糕。</div></div></div>
+<div class="alert warn"><div class="alert-icon">⚠</div><div><div class="alert-label">常見錯處</div><div class="alert-text">只填數字，忘了抄句子；或者抄句子時漏了標點。數字和句子都要寫。</div></div></div></div>
+<div class="section-header practice" id="s5"><div class="sh-icon">✏️</div><div class="sh-title">練習三　重組句子並加上標點</div><div class="sh-chap">CHAPTER 05</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">把下列詞語組成通順的句子，加上合適的標點符號，寫在橫線上。（每題2分，共20分）</div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">1.</span><div class="chips"><span class="chip">公園裏</span><span class="chip">爺爺</span><span class="chip">太極</span><span class="chip">每天早上</span><span class="chip">在</span><span class="chip">打</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>每天早上，爺爺在公園裏打太極。<br><span class="small">「每天早上」後加不加逗號均可。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">2.</span><div class="chips"><span class="chip">開心地</span><span class="chip">小妹妹</span><span class="chip">遊樂場</span><span class="chip">星期日</span><span class="chip">在</span><span class="chip">騎木馬</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>星期日，小妹妹在遊樂場開心地騎木馬。<br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">3.</span><div class="chips"><span class="chip">媽媽</span><span class="chip">白菜和</span><span class="chip">今天</span><span class="chip">魚肉</span><span class="chip">買</span><span class="chip">到市場去</span><span class="chip">我跟</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>今天，我跟媽媽到市場去買白菜和魚肉。<br><span class="small">「今天」後加不加逗號均可。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">4.</span><div class="chips"><span class="chip">我和姐姐</span><span class="chip">大樹下</span><span class="chip">院子裏的</span><span class="chip">晚飯後</span><span class="chip">乘涼</span><span class="chip">坐在</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>晚飯後，我和姐姐坐在院子裏的大樹下乘涼。<br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span><div class="chips"><span class="chip">好香啊</span><span class="chip">蛋糕</span><span class="chip">媽媽</span><span class="chip">這個</span><span class="chip">做的</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>媽媽做的這個蛋糕好香啊！<br><span class="small">表示讚歎，用感歎號。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span><div class="chips"><span class="chip">去不去</span><span class="chip">明天</span><span class="chip">圖書館</span><span class="chip">你</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>你明天去不去圖書館？<br><span class="small">寫成「明天你去不去圖書館？」亦可；這是問句，用問號。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span><div class="chips"><span class="chip">鮮花</span><span class="chip">母親節</span><span class="chip">媽媽</span><span class="chip">我要</span><span class="chip">一支</span><span class="chip">快到了</span><span class="chip">送給</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>母親節快到了，我要送一支鮮花給媽媽。<br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span><div class="chips"><span class="chip">小明</span><span class="chip">功課</span><span class="chip">才</span><span class="chip">做完了</span><span class="chip">出去玩</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>小明做完了功課，才出去玩。<br><span class="small">先做完功課，然後出去玩，「才」放在後一件事前面。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span><div class="chips"><span class="chip">看見</span><span class="chip">走過</span><span class="chip">十字路口</span><span class="chip">那所</span><span class="chip">你便會</span><span class="chip">學校了</span><span class="chip">這個</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>走過這個十字路口，你便會看見那所學校了。<br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span><div class="chips"><span class="chip">不但</span><span class="chip">還</span><span class="chip">妹妹</span><span class="chip">會彈鋼琴</span><span class="chip">會拉小提琴</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>妹妹不但會彈鋼琴，還會拉小提琴。<br><span class="small">「不但」在前，「還」在後。</span><br><span class="small">評分：詞序正確得1分；標點正確得1分。</span></div></div></div>
+<div class="section-header practice" id="s6"><div class="sh-icon">✏️</div><div class="sh-title">練習四　重組句子：方格排序（一）</div><div class="sh-chap">CHAPTER 06</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">在方格內填上次序數字，再把句子寫在橫線上，使它成為通順而意思完整的句子。（每題2分，共20分）</div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">1.</span><div class="boxes"><span class="bx"><span class="sq"></span>是中國</span><span class="bx"><span class="sq"></span>著名的</span><span class="bx"><span class="sq"></span>歷史上</span><span class="bx"><span class="sq"></span>之一</span><span class="bx"><span class="sq"></span>英雄人物</span><span class="bx"><span class="sq"></span>岳飛</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>岳飛是中國歷史上著名的英雄人物之一。<br><span class="small">方格依次填：2、4、3、6、5、1、7</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">2.</span><div class="boxes"><span class="bx"><span class="sq"></span>太好了</span><span class="bx"><span class="sq"></span>如果這</span><span class="bx"><span class="sq"></span>聖誕老人</span><span class="bx"><span class="sq"></span>真有</span><span class="bx"><span class="sq"></span>世上</span><span class="bx"><span class="sq"></span>那就</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>！</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>如果這世上真有聖誕老人，那就太好了！<br><span class="small">方格依次填：7、1、4、3、2、6、5、8</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">3.</span><div class="boxes"><span class="bx"><span class="sq"></span>在他</span><span class="bx"><span class="sq"></span>小鎮</span><span class="bx"><span class="sq"></span>又寧靜</span><span class="bx"><span class="sq"></span>居住的</span><span class="bx"><span class="sq"></span>既和平</span><span class="bx"><span class="sq"></span>生活</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>在他居住的小鎮，生活既和平又寧靜。<br><span class="small">方格依次填：1、3、7、2、6、5、8、4</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">4.</span><div class="boxes"><span class="bx"><span class="sq"></span>轉睛地</span><span class="bx"><span class="sq"></span>演講</span><span class="bx"><span class="sq"></span>校長</span><span class="bx"><span class="sq"></span>目不</span><span class="bx"><span class="sq"></span>大家都</span><span class="bx"><span class="sq"></span>留意着</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>大家都目不轉睛地留意着校長演講。<br><span class="small">方格依次填：3、6、5、2、1、4、7</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span><div class="boxes"><span class="bx"><span class="sq"></span>進食</span><span class="bx"><span class="sq"></span>一開始</span><span class="bx"><span class="sq"></span>壽司</span><span class="bx"><span class="sq"></span>不停地</span><span class="bx"><span class="sq"></span>妹妹就</span><span class="bx"><span class="sq"></span>自助餐</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>自助餐一開始，妹妹就不停地進食壽司。<br><span class="small">方格依次填：6、2、7、5、4、1、8、3</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span><div class="boxes"><span class="bx"><span class="sq"></span>將近了</span><span class="bx"><span class="sq"></span>也代表</span><span class="bx"><span class="sq"></span>杜鵑花</span><span class="bx"><span class="sq"></span>時候</span><span class="bx"><span class="sq"></span>盛放的</span><span class="bx"><span class="sq"></span>考試</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>杜鵑花盛放的時候，也代表考試將近了。<br><span class="small">方格依次填：7、5、1、3、2、6、8、4</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span><div class="boxes"><span class="bx"><span class="sq"></span>醫學</span><span class="bx"><span class="sq"></span>上網</span><span class="bx"><span class="sq"></span>最喜歡</span><span class="bx"><span class="sq"></span>瀏覽</span><span class="bx"><span class="sq"></span>爸爸</span><span class="bx"><span class="sq"></span>資訊</span><span class="bx"><span class="sq"></span>最新的</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>爸爸最喜歡上網瀏覽最新的醫學資訊。<br><span class="small">方格依次填：6、3、2、4、1、7、5、8</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span><div class="boxes"><span class="bx"><span class="sq"></span>每當我</span><span class="bx"><span class="sq"></span>這支筆</span><span class="bx"><span class="sq"></span>拿起</span><span class="bx"><span class="sq"></span>自信</span><span class="bx"><span class="sq"></span>全身</span><span class="bx"><span class="sq"></span>媽媽送的</span><span class="bx"><span class="sq"></span>就充滿了</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>每當我拿起媽媽送的這支筆，全身就充滿了自信。<br><span class="small">方格依次填：1、4、2、8、6、3、7、5、9</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span><div class="boxes"><span class="bx"><span class="sq"></span>猴子的</span><span class="bx"><span class="sq"></span>飛躍到</span><span class="bx"><span class="sq"></span>十分靈巧</span><span class="bx"><span class="sq"></span>能從</span><span class="bx"><span class="sq"></span>另一棵</span><span class="bx"><span class="sq"></span>一棵樹</span><span class="bx"><span class="sq"></span>身手</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>猴子的身手十分靈巧，能從一棵樹飛躍到另一棵。<br><span class="small">方格依次填：1、7、3、5、8、6、2、4、9</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span><div class="boxes"><span class="bx"><span class="sq"></span>別看他</span><span class="bx"><span class="sq"></span>一個</span><span class="bx"><span class="sq"></span>的人</span><span class="bx"><span class="sq"></span>態度</span><span class="bx"><span class="sq"></span>很勇敢</span><span class="bx"><span class="sq"></span>溫和</span><span class="bx"><span class="sq"></span>卻是</span><span class="bx"><span class="sq"></span>說話時</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>別看他說話時態度溫和，卻是一個很勇敢的人。<br><span class="small">方格依次填：1、7、9、3、8、4、6、2、10、5</span></div></div></div>
+<div class="section-header practice" id="s7"><div class="sh-icon">✏️</div><div class="sh-title">練習五　重組句子：方格排序（二）</div><div class="sh-chap">CHAPTER 07</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">在方格內填上次序數字，再把句子寫在橫線上，使它成為通順而意思完整的句子。（每題2分，共20分）</div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">1.</span><div class="boxes"><span class="bx"><span class="sq"></span>書法</span><span class="bx"><span class="sq"></span>明華</span><span class="bx"><span class="sq"></span>秀麗的</span><span class="bx"><span class="sq"></span>一手</span><span class="bx"><span class="sq"></span>寫得</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>明華寫得一手秀麗的書法。<br><span class="small">方格依次填：5、1、4、3、2、6</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">2.</span><div class="boxes"><span class="bx"><span class="sq"></span>不見了</span><span class="bx"><span class="sq"></span>剛剛</span><span class="bx"><span class="sq"></span>怎麼</span><span class="bx"><span class="sq"></span>的西瓜</span><span class="bx"><span class="sq"></span>買回來</span><span class="bx"><span class="sq"></span>？</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>剛剛買回來的西瓜怎麼不見了？<br><span class="small">方格依次填：5、1、4、3、2、6</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">3.</span><div class="boxes"><span class="bx"><span class="sq"></span>露營</span><span class="bx"><span class="sq"></span>回憶</span><span class="bx"><span class="sq"></span>許多</span><span class="bx"><span class="sq"></span>這次</span><span class="bx"><span class="sq"></span>難忘的</span><span class="bx"><span class="sq"></span>帶給我</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>這次露營帶給我許多難忘的回憶。<br><span class="small">方格依次填：2、6、4、1、5、3、7</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">4.</span><div class="boxes"><span class="bx"><span class="sq"></span>傳奇的</span><span class="bx"><span class="sq"></span>話劇</span><span class="bx"><span class="sq"></span>描寫</span><span class="bx"><span class="sq"></span>一生</span><span class="bx"><span class="sq"></span>一個戰士</span><span class="bx"><span class="sq"></span>內容是</span><span class="bx"><span class="sq"></span>這齣</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>這齣話劇內容是描寫一個戰士傳奇的一生。<br><span class="small">方格依次填：6、2、4、7、5、3、1、8</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span><div class="boxes"><span class="bx"><span class="sq"></span>燈飾</span><span class="bx"><span class="sq"></span>東部</span><span class="bx"><span class="sq"></span>去看</span><span class="bx"><span class="sq"></span>傳統</span><span class="bx"><span class="sq"></span>是我家的</span><span class="bx"><span class="sq"></span>節目</span><span class="bx"><span class="sq"></span>到尖沙咀</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>到尖沙咀東部去看燈飾是我家的傳統節目。<br><span class="small">方格依次填：4、2、3、6、5、7、1、8</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span><div class="boxes"><span class="bx"><span class="sq"></span>人類</span><span class="bx"><span class="sq"></span>的發明</span><span class="bx"><span class="sq"></span>不用再</span><span class="bx"><span class="sq"></span>牛痘</span><span class="bx"><span class="sq"></span>害怕</span><span class="bx"><span class="sq"></span>有了</span><span class="bx"><span class="sq"></span>天花了</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>有了牛痘的發明，人類不用再害怕天花了。<br><span class="small">方格依次填：5、3、6、2、7、1、8、4、9</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span><div class="boxes"><span class="bx"><span class="sq"></span>狹窄</span><span class="bx"><span class="sq"></span>態度</span><span class="bx"><span class="sq"></span>的小麟</span><span class="bx"><span class="sq"></span>處事</span><span class="bx"><span class="sq"></span>心胸</span><span class="bx"><span class="sq"></span>反感</span><span class="bx"><span class="sq"></span>令人</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>心胸狹窄的小麟，處事態度令人反感。<br><span class="small">方格依次填：2、6、3、5、1、8、7、4、9</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span><div class="boxes"><span class="bx"><span class="sq"></span>天還</span><span class="bx"><span class="sq"></span>每天</span><span class="bx"><span class="sq"></span>不停</span><span class="bx"><span class="sq"></span>叫個</span><span class="bx"><span class="sq"></span>未亮</span><span class="bx"><span class="sq"></span>公雞便</span><span class="bx"><span class="sq"></span>喔喔地</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>每天天還未亮，公雞便喔喔地叫個不停。<br><span class="small">方格依次填：2、1、8、7、3、5、6、9、4</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span><div class="boxes"><span class="bx"><span class="sq"></span>爸爸帶</span><span class="bx"><span class="sq"></span>與海灘</span><span class="bx"><span class="sq"></span>我們</span><span class="bx"><span class="sq"></span>出海</span><span class="bx"><span class="sq"></span>乘坐</span><span class="bx"><span class="sq"></span>享受陽光</span><span class="bx"><span class="sq"></span>遊艇</span><span class="bx"><span class="sq"></span>。</span><span class="bx"><span class="sq"></span>，</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>爸爸帶我們乘坐遊艇出海，享受陽光與海灘。<br><span class="small">方格依次填：1、8、2、5、3、7、4、9、6</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span><div class="boxes"><span class="bx"><span class="sq"></span>受不了</span><span class="bx"><span class="sq"></span>在學習上</span><span class="bx"><span class="sq"></span>實在</span><span class="bx"><span class="sq"></span>幫助他</span><span class="bx"><span class="sq"></span>他懶散的</span><span class="bx"><span class="sq"></span>可是</span><span class="bx"><span class="sq"></span>我本想</span><span class="bx"><span class="sq"></span>作風</span><span class="bx"><span class="sq"></span>，</span><span class="bx"><span class="sq"></span>。</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>我本想在學習上幫助他，可是實在受不了他懶散的作風。<br><span class="small">方格依次填：7、2、6、3、8、5、1、9、4、10</span></div></div></div>
+<div class="section-header" id="s8"><div class="sh-icon">📖</div><div class="sh-title">教學三　記敘文的六大要素</div><div class="sh-chap">CHAPTER 08</div></div>
+<div class="card"><div class="card-title"><span class="dot purple"></span>記敘文是甚麼</div>
+<p>記敘文是把一件事情<b>從頭到尾</b>說清楚的文章。讀者讀完，要知道事情在甚麼時候、甚麼地方發生，有誰參與，事情怎樣開始、怎樣發展，最後結果怎樣。</p>
+<div class="six">
+  <div class="six-row">
+    <div class="six-card bg"><div class="six-ic">🕒</div><b>時間</b><small>甚麼時候？</small></div>
+    <div class="six-card bg"><div class="six-ic">📍</div><b>地點</b><small>在哪裏？</small></div>
+    <div class="six-card bg"><div class="six-ic">👫</div><b>人物</b><small>有誰？</small></div>
+  </div>
+  <div class="six-row">
+    <div class="six-card ev"><div class="six-ic">🚩</div><b>開始</b><small>事情怎樣開始？</small></div>
+    <div class="six-arrow">→</div>
+    <div class="six-card ev"><div class="six-ic">👣</div><b>經過</b><small>中間發生了甚麼？</small></div>
+    <div class="six-arrow">→</div>
+    <div class="six-card ev"><div class="six-ic">🏁</div><b>結果</b><small>最後怎樣？</small></div>
+  </div>
+</div>
+<div class="formula">四大要素：時間、地點、人物、事情<br>把「事情」分成開始、經過、結果，就成了六大要素。</div></div>
+<div class="card"><div class="card-title"><span class="dot teal"></span>讀一讀：弟弟的風箏</div><div class="passage"><svg class="p-illu" viewBox="0 0 120 96" aria-hidden="true"><rect x="79" y="58.0" width="10" height="36.0" fill="#8b5e3c" rx="2"/><circle cx="84" cy="44.4" r="24.0" fill="#7fb77e"/><circle cx="66.4" cy="54.0" r="17.6" fill="#6aa86a"/><circle cx="101.6" cy="52.4" r="18.400000000000002" fill="#8cc48a"/><g transform="translate(86,34) rotate(-18) scale(0.7)"><path d="M0 -22 L16 0 L0 22 L-16 0Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.4"/><path d="M0 -22 L0 22 M-16 0 L16 0" stroke="#b7832a" stroke-width="1"/><path d="M0 -22 L16 0 L0 0Z" fill="#c96f53"/><path d="M0 22 q6 8 0 16 q-6 8 0 16" stroke="#b7832a" stroke-width="1.4" fill="none"/><path d="M-3 36 l6 -3 v6z M-3 50 l6 -3 v6z" fill="#c96f53"/></g></svg><div class="p-title">弟弟的風箏</div><p><span class="pnum">1</span>星期六下午，我和弟弟到公園放風箏。</p><p><span class="pnum">2</span>風箏飛得很高，弟弟高興得拍起手來。突然，一陣大風吹來，風箏線斷了，風箏不知飛到哪裏去了。</p><p><span class="pnum">3</span>我們找了很久，找遍了草地，找遍了水池邊，找遍了小山坡，還是找不到。弟弟急得快要哭了。</p><p><span class="pnum">4</span>就在這時，一位公園管理員走過來，指着一棵大樹說：「你們的風箏在那裏！」原來風箏掛在樹枝上。管理員用長竹竿幫我們把風箏取了下來。</p><p><span class="pnum">5</span>弟弟抱着風箏，連聲向管理員道謝。</p></div><svg class="illu comic" viewBox="0 0 810 166" role="img" aria-label="《弟弟的風箏》故事圖"><g transform="translate(10,6)"><clipPath id="cp0"><rect width="150" height="128" rx="10"/></clipPath><g clip-path="url(#cp0)"><rect width="150" height="128" fill="#e9f3fb"/><rect y="104" width="150" height="24" fill="#cfe6c3"/><g transform="translate(112,30) rotate(12) scale(0.9)"><path d="M0 -22 L16 0 L0 22 L-16 0Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.4"/><path d="M0 -22 L0 22 M-16 0 L16 0" stroke="#b7832a" stroke-width="1"/><path d="M0 -22 L16 0 L0 0Z" fill="#c96f53"/><path d="M0 22 q6 8 0 16 q-6 8 0 16" stroke="#b7832a" stroke-width="1.4" fill="none"/><path d="M-3 36 l6 -3 v6z M-3 50 l6 -3 v6z" fill="#c96f53"/></g><path d="M84 74 Q100 60 108 48" stroke="#777" stroke-width="1" fill="none"/><line x1="43" y1="91.68" x2="38" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="45" y1="91.68" x2="50" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M38 74.6 L32 89.68 M50 74.6 L56 89.68" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="37" y="70.6" width="14" height="23.080000000000013" rx="5" fill="#3d6a96"/><circle cx="44" cy="61.3" r="9.299999999999999" fill="#f3cfae"/><path d="M34.7 60.3 Q44 46.42 53.3 60.3 Q44 55.72 34.7 60.3Z" fill="#3a2a20"/><circle cx="40.745" cy="62.3" r="1.3" fill="#333"/><circle cx="47.255" cy="62.3" r="1.3" fill="#333"/><path d="M40.28 65.02 Q44 68.27499999999999 47.72 65.02" stroke="#333" stroke-width="1.2" fill="none"/><line x1="77" y1="96.72" x2="72" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="79" y1="96.72" x2="84" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M72 84.4 L65 70.4 M84 84.4 L91 70.4" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="71" y="80.4" width="14" height="18.319999999999993" rx="5" fill="#c96f53"/><circle cx="78" cy="73.2" r="7.199999999999999" fill="#f3cfae"/><path d="M70.8 72.2 Q78 61.68000000000001 85.2 72.2 Q78 68.88000000000001 70.8 72.2Z" fill="#3a2a20"/><circle cx="75.48" cy="74.2" r="1.3" fill="#333"/><circle cx="80.52" cy="74.2" r="1.3" fill="#333"/><path d="M75.12 76.08 Q78 78.60000000000001 80.88 76.08" stroke="#333" stroke-width="1.2" fill="none"/><path d="M16 22 q6-6 14 0 q6-6 12 0z" fill="#fff"/></g><rect width="150" height="128" rx="10" fill="none" stroke="#c9c9c4" stroke-width="1.4"/><text x="75.0" y="150" text-anchor="middle" font-size="13.5" fill="currentColor">① 到公園放風箏</text></g><g transform="translate(170,6)"><clipPath id="cp1"><rect width="150" height="128" rx="10"/></clipPath><g clip-path="url(#cp1)"><rect width="150" height="128" fill="#e9f3fb"/><rect y="104" width="150" height="24" fill="#cfe6c3"/><path d="M8 34 q20-8 40 0 M4 48 q22-8 44 0 M12 62 q18-6 34 0" stroke="#8fb3cf" stroke-width="2.4" fill="none" stroke-linecap="round"/><g transform="translate(122,22) rotate(40) scale(0.6)"><path d="M0 -22 L16 0 L0 22 L-16 0Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.4"/><path d="M0 -22 L0 22 M-16 0 L16 0" stroke="#b7832a" stroke-width="1"/><path d="M0 -22 L16 0 L0 0Z" fill="#c96f53"/></g><path d="M90 66 l6 -10" stroke="#777" stroke-width="1"/><path d="M110 36 l6 -8" stroke="#777" stroke-width="1"/><line x1="59" y1="91.68" x2="54" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="61" y1="91.68" x2="66" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M54 74.6 L47 60.599999999999994 M66 74.6 L73 60.599999999999994" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="53" y="70.6" width="14" height="23.080000000000013" rx="5" fill="#3d6a96"/><circle cx="60" cy="61.3" r="9.299999999999999" fill="#f3cfae"/><path d="M50.7 60.3 Q60 46.42 69.3 60.3 Q60 55.72 50.7 60.3Z" fill="#3a2a20"/><circle cx="56.745" cy="62.3" r="1.3" fill="#333"/><circle cx="63.255" cy="62.3" r="1.3" fill="#333"/><path d="M56.28 65.02 Q60 68.27499999999999 63.72 65.02" stroke="#333" stroke-width="1.2" fill="none"/><line x1="91" y1="96.72" x2="86" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="93" y1="96.72" x2="98" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M86 84.4 L79 70.4 M98 84.4 L105 70.4" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="85" y="80.4" width="14" height="18.319999999999993" rx="5" fill="#c96f53"/><circle cx="92" cy="73.2" r="7.199999999999999" fill="#f3cfae"/><path d="M84.8 72.2 Q92 61.68000000000001 99.2 72.2 Q92 68.88000000000001 84.8 72.2Z" fill="#3a2a20"/><circle cx="89.48" cy="74.2" r="1.3" fill="#333"/><circle cx="94.52" cy="74.2" r="1.3" fill="#333"/><path d="M89.12 76.08 Q92 78.60000000000001 94.88 76.08" stroke="#333" stroke-width="1.2" fill="none"/><text x="104" y="62" font-size="16" font-weight="900" fill="#c96f53">!</text></g><rect width="150" height="128" rx="10" fill="none" stroke="#c9c9c4" stroke-width="1.4"/><text x="75.0" y="150" text-anchor="middle" font-size="13.5" fill="currentColor">② 大風吹斷風箏線</text></g><g transform="translate(330,6)"><clipPath id="cp2"><rect width="150" height="128" rx="10"/></clipPath><g clip-path="url(#cp2)"><rect width="150" height="128" fill="#e9f3fb"/><rect y="104" width="150" height="24" fill="#cfe6c3"/><path d="M10 106 l4-10 l4 10 M18 106 l4-12 l4 12" stroke="#4e8a4e" stroke-width="2" fill="none"/><ellipse cx="72" cy="108" rx="22" ry="6" fill="#8ec5e8"/><path d="M104 106 Q126 70 148 106Z" fill="#9cc99a"/><line x1="43" y1="92.4" x2="38" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="45" y1="92.4" x2="50" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M38 76.0 L33 90.4 M50 76.0 L60 66.0" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="37" y="72.0" width="14" height="22.400000000000006" rx="5" fill="#3d6a96"/><circle cx="44" cy="63.0" r="9.0" fill="#f3cfae"/><path d="M35.0 62.0 Q44 48.6 53.0 62.0 Q44 57.6 35.0 62.0Z" fill="#3a2a20"/><circle cx="40.85" cy="64.0" r="1.3" fill="#333"/><circle cx="47.15" cy="64.0" r="1.3" fill="#333"/><path d="M40.4 66.6 Q44 69.75 47.6 66.6" stroke="#333" stroke-width="1.2" fill="none"/><line x1="99" y1="97.44" x2="94" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="101" y1="97.44" x2="106" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M94 85.80000000000001 L88 95.44 M106 85.80000000000001 L112 95.44" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="93" y="81.80000000000001" width="14" height="17.639999999999986" rx="5" fill="#c96f53"/><circle cx="100" cy="74.9" r="6.8999999999999995" fill="#f3cfae"/><path d="M93.1 73.9 Q100 63.86000000000001 106.9 73.9 Q100 70.76 93.1 73.9Z" fill="#3a2a20"/><circle cx="97.585" cy="75.9" r="1.3" fill="#333"/><circle cx="102.415" cy="75.9" r="1.3" fill="#333"/><path d="M97.24 78.69500000000001 Q100 76.625 102.76 78.69500000000001" stroke="#333" stroke-width="1.2" fill="none"/><path d="M103.795 77.9 q2 4 0 6 q-2 -2 0 -6z" fill="#5fa8d3"/><text x="52" y="38" font-size="18" font-weight="900" fill="#b7832a">?</text><text x="112" y="50" font-size="16" font-weight="900" fill="#b7832a">?</text></g><rect width="150" height="128" rx="10" fill="none" stroke="#c9c9c4" stroke-width="1.4"/><text x="75.0" y="150" text-anchor="middle" font-size="13.5" fill="currentColor">③ 到處找也找不到</text></g><g transform="translate(490,6)"><clipPath id="cp3"><rect width="150" height="128" rx="10"/></clipPath><g clip-path="url(#cp3)"><rect width="150" height="128" fill="#e9f3fb"/><rect y="104" width="150" height="24" fill="#cfe6c3"/><rect x="93" y="74.8" width="10" height="43.2" fill="#8b5e3c" rx="2"/><circle cx="98" cy="58.480000000000004" r="28.799999999999997" fill="#7fb77e"/><circle cx="76.88" cy="70.0" r="21.12" fill="#6aa86a"/><circle cx="119.12" cy="68.08" r="22.080000000000002" fill="#8cc48a"/><g transform="translate(104,44) rotate(-20) scale(0.55)"><path d="M0 -22 L16 0 L0 22 L-16 0Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.4"/><path d="M0 -22 L0 22 M-16 0 L16 0" stroke="#b7832a" stroke-width="1"/><path d="M0 -22 L16 0 L0 0Z" fill="#c96f53"/></g><line x1="41" y1="90.24000000000001" x2="36" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="43" y1="90.24000000000001" x2="48" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M36 71.8 L31 88.24000000000001 M48 71.8 L58 61.8" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="35" y="67.8" width="14" height="24.440000000000012" rx="5" fill="#2f8a84"/><circle cx="42" cy="57.9" r="9.9" fill="#f3cfae"/><path d="M32.1 56.9 Q42 42.059999999999995 51.9 56.9 Q42 51.96 32.1 56.9Z" fill="#3a2a20"/><path d="M31.1 52.949999999999996 Q42 39.09 52.9 52.949999999999996Z" fill="#2f8a84"/><rect x="42" y="51.464999999999996" width="14.9" height="3" rx="1.5" fill="#2f8a84"/><circle cx="38.535" cy="58.9" r="1.3" fill="#333"/><circle cx="45.465" cy="58.9" r="1.3" fill="#333"/><path d="M38.04 61.86 Q42 65.325 45.96 61.86" stroke="#333" stroke-width="1.2" fill="none"/><line x1="56" y1="58" x2="100" y2="40" stroke="#8b5e3c" stroke-width="2.6" stroke-linecap="round"/></g><rect width="150" height="128" rx="10" fill="none" stroke="#c9c9c4" stroke-width="1.4"/><text x="75.0" y="150" text-anchor="middle" font-size="13.5" fill="currentColor">④ 管理員發現風箏</text></g><g transform="translate(650,6)"><clipPath id="cp4"><rect width="150" height="128" rx="10"/></clipPath><g clip-path="url(#cp4)"><rect width="150" height="128" fill="#e9f3fb"/><rect y="104" width="150" height="24" fill="#cfe6c3"/><line x1="47" y1="90.24000000000001" x2="42" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="49" y1="90.24000000000001" x2="54" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M42 71.8 L36 88.24000000000001 M54 71.8 L60 88.24000000000001" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="41" y="67.8" width="14" height="24.440000000000012" rx="5" fill="#2f8a84"/><circle cx="48" cy="57.9" r="9.9" fill="#f3cfae"/><path d="M38.1 56.9 Q48 42.059999999999995 57.9 56.9 Q48 51.96 38.1 56.9Z" fill="#3a2a20"/><path d="M37.1 52.949999999999996 Q48 39.09 58.9 52.949999999999996Z" fill="#2f8a84"/><rect x="48" y="51.464999999999996" width="14.9" height="3" rx="1.5" fill="#2f8a84"/><circle cx="44.535" cy="58.9" r="1.3" fill="#333"/><circle cx="51.465" cy="58.9" r="1.3" fill="#333"/><path d="M44.04 61.86 Q48 65.325 51.96 61.86" stroke="#333" stroke-width="1.2" fill="none"/><line x1="99" y1="96.72" x2="94" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><line x1="101" y1="96.72" x2="106" y2="114" stroke="#4a4a4a" stroke-width="3" stroke-linecap="round"/><path d="M94 84.4 L102 92.4 M106 84.4 L104 92.4" stroke="#f3cfae" stroke-width="3" stroke-linecap="round"/><rect x="93" y="80.4" width="14" height="18.319999999999993" rx="5" fill="#c96f53"/><circle cx="100" cy="73.2" r="7.199999999999999" fill="#f3cfae"/><path d="M92.8 72.2 Q100 61.68000000000001 107.2 72.2 Q100 68.88000000000001 92.8 72.2Z" fill="#3a2a20"/><circle cx="97.48" cy="74.2" r="1.3" fill="#333"/><circle cx="102.52" cy="74.2" r="1.3" fill="#333"/><path d="M97.12 76.08 Q100 78.60000000000001 102.88 76.08" stroke="#333" stroke-width="1.2" fill="none"/><g transform="translate(104,78) rotate(0) scale(0.55)"><path d="M0 -22 L16 0 L0 22 L-16 0Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.4"/><path d="M0 -22 L0 22 M-16 0 L16 0" stroke="#b7832a" stroke-width="1"/><path d="M0 -22 L16 0 L0 0Z" fill="#c96f53"/></g><path d="M84 10 h56 a8 8 0 0 1 8 8 v16 a8 8 0 0 1 -8 8 h-34 l-8 8 l1 -8 h-15 a8 8 0 0 1 -8 -8 v-16 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#c96f53" stroke-width="1.4"/><text x="112" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#c96f53">謝謝！</text></g><rect width="150" height="128" rx="10" fill="none" stroke="#c9c9c4" stroke-width="1.4"/><text x="75.0" y="150" text-anchor="middle" font-size="13.5" fill="currentColor">⑤ 弟弟連聲道謝</text></g></svg>
+<table class="tbl">
+<tr><th class="c">要素</th><th>文章怎樣寫</th></tr>
+<tr><td class="c">時間</td><td>星期六下午</td></tr>
+<tr><td class="c">地點</td><td>公園</td></tr>
+<tr><td class="c">人物</td><td>我、弟弟、公園管理員</td></tr>
+<tr><td class="c">開始</td><td>我們在公園放風箏，大風吹斷了風箏線，風箏不見了。</td></tr>
+<tr><td class="c">經過</td><td>我們到處找也找不到，弟弟急得快要哭了；後來管理員發現風箏掛在樹枝上，用竹竿把它取下來。</td></tr>
+<tr><td class="c">結果</td><td>弟弟拿回風箏，連聲向管理員道謝。</td></tr>
+</table></div>
+<div class="card"><div class="card-title"><span class="dot coral"></span>讓故事有起有伏：低潮和高潮</div>
+<p>精彩的故事有起有伏：主角先遇上困難，後來才出現轉機。</p>
+<div class="keyword-grid">
+  <div class="kw"><div class="kw-word">低潮</div><div class="kw-def">主角遇到重重困難，很努力去做，可是還未成功。讀者會替主角擔心。</div></div>
+  <div class="kw"><div class="kw-word">高潮</div><div class="kw-def">事情突然有了轉機，主角終於解決一直以來的難題。這是故事最緊張、最精彩的部分。</div></div>
+</div>
+<p class="small">高潮一般在低潮之後出現，讀者會愈讀愈緊張。</p>
+<svg class="curve" viewBox="0 0 640 245" role="img" aria-label="故事起伏圖">
+  <line x1="30" y1="130" x2="620" y2="130" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/>
+  <path d="M30 130 C 90 130, 120 130, 160 132 S 230 195, 280 198 S 330 188, 360 170 S 430 50, 480 52 S 560 100, 610 115" fill="none" stroke="#C96F53" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="130" r="6" fill="#5b8c8a"/><text x="90" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">開始</text>
+  <text x="90" y="154" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">風箏線斷了</text>
+  <circle cx="280" cy="198" r="7" fill="#4F6072"/><text x="280" y="228" text-anchor="middle" font-size="14" fill="currentColor"><tspan font-weight="700">低潮</tspan><tspan font-size="12" opacity=".7">：到處找也找不到</tspan></text>
+  <circle cx="480" cy="52" r="7" fill="#C96F53"/><text x="480" y="26" text-anchor="middle" font-size="14" fill="currentColor"><tspan font-weight="700">高潮</tspan><tspan font-size="12" opacity=".7">：管理員發現風箏</tspan></text>
+  <circle cx="610" cy="115" r="6" fill="#5b8c8a"/><text x="610" y="150" text-anchor="end" font-size="14" fill="currentColor"><tspan font-weight="700">結果</tspan><tspan font-size="12" opacity=".7">：弟弟連聲道謝</tspan></text>
+</svg>
+<p>在《弟弟的風箏》中：</p>
+<div class="example-box"><div class="example-label">低潮</div><div class="example-text"><span class="hl-low">我們找了很久，找遍了草地，找遍了水池邊，找遍了小山坡，還是找不到。弟弟急得快要哭了。</span><br><span class="small">我們很努力地找，仍然找不到風箏。</span></div></div>
+<div class="example-box coral"><div class="example-label">高潮</div><div class="example-text"><span class="hl-high">就在這時，一位公園管理員走過來，指着一棵大樹說：「你們的風箏在那裏！」原來風箏掛在樹枝上。管理員用長竹竿幫我們把風箏取了下來。</span><br><span class="small">管理員出現，難題得到解決。</span></div></div>
+<div class="alert tip"><div class="alert-icon">💡</div><div><div class="alert-label">找高潮的小技巧</div><div class="alert-text">留意「忽然」「突然」「就在這時」等詞語，事情的轉機常常在這些詞語後面出現。</div></div></div></div>
+<div class="card"><div class="card-title"><span class="dot amber"></span>增值站：重複</div>
+<div class="example-box amber"><div class="example-label">原句</div><div class="example-text">我們找了很久，<b class="rep">找遍了</b>草地，<b class="rep">找遍了</b>水池邊，<b class="rep">找遍了</b>小山坡，還是找不到。</div></div>
+<svg class="illu narrow" viewBox="0 0 660 150" role="img" aria-label="找遍了三個地方"><path d="M60 92 C 140 40, 180 40, 230 92 S 340 140, 400 92 S 510 40, 590 92" fill="none" stroke="#b7832a" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/><g transform="translate(60,92)"><circle r="34" fill="#e5f3f1" stroke="#2f8a84" stroke-width="1.6"/><path d="M-16 12 l5-18 l5 18 M-4 12 l5-22 l5 22 M8 12 l5-16 l5 16" stroke="#4e8a4e" stroke-width="2.4" fill="none"/></g><g transform="translate(230,92)"><circle r="34" fill="#e6eef7" stroke="#3d6a96" stroke-width="1.6"/><ellipse cx="0" cy="6" rx="20" ry="9" fill="#8ec5e8"/><path d="M-10 4 q5-4 10 0 q5-4 10 0" stroke="#fff" stroke-width="1.6" fill="none"/></g><g transform="translate(400,92)"><circle r="34" fill="#fbf1de" stroke="#b7832a" stroke-width="1.6"/><path d="M-22 14 Q-4 -22 22 14Z" fill="#9cc99a"/></g><g transform="translate(590,92)"><circle r="34" fill="#fbebe5" stroke="#c96f53" stroke-width="1.6"/><text y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#c96f53">?</text></g><g font-size="14" text-anchor="middle" fill="currentColor"><text x="60" y="44"><tspan fill="#c96f53" font-weight="700">找遍了</tspan>草地</text><text x="230" y="44"><tspan fill="#c96f53" font-weight="700">找遍了</tspan>水池邊</text><text x="400" y="44"><tspan fill="#c96f53" font-weight="700">找遍了</tspan>小山坡</text><text x="590" y="44">還是找不到</text></g></svg>
+<p>作者連續三次用「找遍了」，這種寫法叫<b>重複</b>：同一個詞語用兩次或以上。</p>
+<div class="keyword-grid">
+  <div class="kw"><div class="kw-word">作用一</div><div class="kw-def">句子讀起來有節奏感，文章更生動。</div></div>
+  <div class="kw"><div class="kw-word">作用二</div><div class="kw-def">突出我們找了很多地方，找得很辛苦，也寫出心裏的焦急。</div></div>
+</div></div>
+<div class="section-header practice" id="s9"><div class="sh-icon">✏️</div><div class="sh-title">練習六　松鼠哥哥和櫻桃</div><div class="sh-chap">CHAPTER 09</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">閱讀下文，回答問題。（每題2分，共20分）</div>
+<div class="passage"><svg class="p-illu" viewBox="0 0 120 96" aria-hidden="true"><rect x="78" y="44" width="8" height="46" rx="2" fill="#8b5e3c"/><circle cx="82" cy="34" r="26" fill="#7fb77e"/><circle cx="66" cy="44" r="14" fill="#6aa86a"/><g fill="#d64545"><circle cx="74" cy="30" r="4"/><circle cx="80" cy="31" r="4"/><circle cx="92" cy="40" r="4"/><circle cx="86" cy="22" r="4"/></g><path d="M74 26 l3 -6 M80 27 l-1 -6" stroke="#4e8a4e" stroke-width="1"/><path d="M22 80 C2 72 6 40 26 44 C34 46 32 58 24 60" fill="#c98a52" stroke="#9c6a3c" stroke-width="1.2"/><ellipse cx="38" cy="76" rx="13" ry="12" fill="#c98a52"/><circle cx="48" cy="60" r="9" fill="#c98a52"/><path d="M44 52 l2 -7 l4 6z" fill="#9c6a3c"/><circle cx="51" cy="59" r="1.6" fill="#333"/><circle cx="54" cy="70" r="4" fill="#d64545"/><path d="M54 66 l2 -4" stroke="#4e8a4e" stroke-width="1"/></svg><div class="p-title">松鼠哥哥和櫻桃</div><p><span class="pnum">1</span>夏天到了，松鼠哥哥和妹妹快快樂樂地跑到森林去玩耍。</p><p><span class="pnum">2</span>突然，松鼠妹妹覺得很熱，很想吃櫻桃。松鼠哥哥很努力地為妹妹尋找櫻桃。</p><p><span class="pnum">3</span>天氣很熱，太陽火辣辣地曬着大地。松鼠哥哥爬過草地，爬過大溝，爬過石子地，來到一座山坡旁。松鼠哥哥昂起頭，仔細地看着一棵棵的樹。忽然，他看見一棵櫻桃樹上掛着紅紅的櫻桃，他爬到最高的樹梢上，才採着這顆櫻桃。</p><p><span class="pnum">4</span>松鼠哥哥馬上把櫻桃送到松鼠妹妹跟前，松鼠妹妹感動得摟着櫻桃，衷心地感謝哥哥。</p></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">1.</span>寫出文章的<b>時間</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>夏天</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">2.</span>寫出文章的<b>地點</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>森林<br><span class="small">答「森林裏的山坡旁」亦可。</span></div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">3.</span>寫出文章的<b>人物</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>松鼠哥哥、松鼠妹妹</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">4.</span>寫出事情的<b>開始</b>。<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>松鼠妹妹覺得很熱，很想吃櫻桃，松鼠哥哥努力為她尋找櫻桃。</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">5.</span>寫出事情的<b>經過</b>。<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>天氣很熱，松鼠哥哥爬過草地、大溝、石子地，來到山坡旁，看見櫻桃樹，爬到最高的樹梢採到櫻桃。</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">6.</span>寫出事情的<b>結果</b>。<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>松鼠哥哥把櫻桃送給妹妹，妹妹感動得摟着櫻桃，衷心感謝哥哥。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span>在文中用<b>波浪線</b>劃出「低潮」部分。<div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>「天氣很熱，太陽火辣辣地曬着大地……仔細地看着一棵棵的樹。」<br><span class="small">哥哥走了很遠的路，仍未找到櫻桃。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span>在文中用<b>直線</b>劃出「高潮」部分。<div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>「忽然，他看見一棵櫻桃樹上掛着紅紅的櫻桃，他爬到最高的樹梢上，才採着這顆櫻桃。」<br><span class="small">事情出現轉機，哥哥終於採到櫻桃。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span>「松鼠哥哥爬過草地，爬過大溝，爬過石子地」一句重複了哪個詞語？這樣寫有甚麼作用？<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>重複了「爬過」（1分）。這樣寫令句子有節奏感，也突出哥哥走了很遠的路，找得很辛苦（1分）。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span>仿照上句，用重複的寫法寫一個句子。<div class="example-text small">例：我走過＿＿＿，走過＿＿＿，走過＿＿＿，終於＿＿＿＿＿＿。</div><div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（示例）我走過長長的走廊，走過熱鬧的操場，走過安靜的圖書館，終於找到了班主任。<br><span class="small">評分：正確重複同一詞語至少三次（1分）；句意完整通順（1分）。</span></div></div></div>
+<div class="section-header practice" id="s10"><div class="sh-icon">✏️</div><div class="sh-title">練習七　閱讀理解：城城的生日</div><div class="sh-chap">CHAPTER 10</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">閱讀下面的記敘文，回答問題。（每題2分，共20分）</div>
+<div class="passage"><svg class="p-illu" viewBox="0 0 120 96" aria-hidden="true"><rect x="8" y="40" width="44" height="40" rx="8" fill="#c96f53"/><rect x="14" y="30" width="32" height="12" rx="6" fill="#9c4f36"/><g fill="#fbebe5"><circle cx="22" cy="54" r="3"/><circle cx="30" cy="54" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="22" cy="64" r="3"/><circle cx="30" cy="64" r="3"/><circle cx="38" cy="64" r="3"/></g><rect x="62" y="56" width="50" height="30" rx="4" fill="#fbf1de" stroke="#b7832a"/><path d="M62 64 q6 6 12 0 q6 6 12 0 q6 6 13 0 q6 6 13 0" fill="none" stroke="#e78fb3" stroke-width="3"/><g stroke="#6b5ca5" stroke-width="3"><line x1="76" y1="56" x2="76" y2="44"/><line x1="87" y1="56" x2="87" y2="44"/><line x1="98" y1="56" x2="98" y2="44"/></g><g fill="#e8a33a"><ellipse cx="76" cy="40" rx="2.4" ry="4"/><ellipse cx="87" cy="40" rx="2.4" ry="4"/><ellipse cx="98" cy="40" rx="2.4" ry="4"/></g></svg><div class="p-title">城城的生日</div><p><span class="pnum">1</span>三月四日是城城三歲的生日。平時城城最喜歡玩他的玩具電話。這天為了慶祝他的生日，媽媽特地讓他在家裏打電話給爺爺和奶奶，這可是他生平第一次打電話。</p><p><span class="pnum">2</span>媽媽替城城按了電話號碼，電話中傳來奶奶的聲音，城城十分高興。他與奶奶談了五分鐘，告訴她爸爸送了模型巴士給他作生日禮物，媽媽則做了美味的蛋糕，一家人更準備外出，到迪士尼樂園遊玩。奶奶便叮囑他要多穿衣服，以免着涼。</p></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">1.</span>寫出文章的<b>時間</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>三月四日（城城三歲生日那天）</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">2.</span>寫出文章的<b>地點</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>城城的家裏</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">3.</span>寫出文章的<b>主要人物</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>城城、媽媽、奶奶<br><span class="small">另寫爸爸、爺爺不扣分。</span></div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">4.</span>寫出文章的<b>事情</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>城城生日那天，生平第一次打電話，跟奶奶談話。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span>城城平時最喜歡玩甚麼？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>玩具電話</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span>城城與誰在電話中談話？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>奶奶</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span>爸爸送了甚麼給城城作生日禮物？<div class="opts"><span>A. 玩具電話</span><span>B. 模型巴士</span><span>C. 美味的蛋糕</span><span>D. 迪士尼樂園門票</span></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>B<br><span class="small">玩具電話是城城平時玩的；蛋糕是媽媽做的；文中沒有提及門票。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span>奶奶跟城城說了些甚麼？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>奶奶叮囑城城要多穿衣服，以免着涼。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span>為甚麼說這是城城「生平第一次打電話」？<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>城城只有三歲，平時只玩玩具電話，從來沒有真正打過電話（1分）；這天媽媽為了慶祝他的生日，才特地讓他打電話給爺爺和奶奶（1分）。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span>城城跟奶奶通電話時，心情怎樣？從哪裏看出來？<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>十分高興（1分）。文中說「電話中傳來奶奶的聲音，城城十分高興」，他還跟奶奶談了五分鐘，把生日禮物、蛋糕和一家人的計劃都告訴奶奶（1分）。</div></div></div>
+<div class="section-header" id="s11"><div class="sh-icon">✍️</div><div class="sh-title">教學四　寫好一篇記敘文</div><div class="sh-chap">CHAPTER 11</div></div>
+<div class="card"><div class="card-title"><span class="dot purple"></span>第一段先交代背景</div>
+<p>時間、地點、人物，加上這次要記的是甚麼事，一般在<b>第一段</b>交代，讓讀者一開始就明白事情的背景。</p>
+<div class="example-box"><div class="example-label">第一段示例</div><div class="example-text">
+<span class="tag t1">時間</span>上星期日，<span class="tag t3">人物</span>我和爸爸、媽媽、妹妹<span class="tag t2">地點</span>到西貢郊野公園，<span class="tag t4">事情</span>參加爸爸公司舉辦的家庭日。</div></div></div>
+<div class="card"><div class="card-title"><span class="dot coral"></span>有詳有略，不寫流水帳</div>
+<p>如果每件事都用差不多的字數來寫，文章就會變成<b>流水帳</b>：事情一件接一件，卻沒有重點。</p>
+<div class="compare-grid">
+  <div class="compare-card bad"><div class="cc-label">✗ 流水帳</div><div class="cc-text">我們先去吃早餐，然後去公園，然後玩遊戲，然後吃午餐，然後回家。</div><div class="cc-note">每件事都只有一句，沒有一件寫得清楚。</div></div>
+  <div class="compare-card good"><div class="cc-label">✓ 有詳有略</div><div class="cc-text">早上到達公園後，我們先玩了幾個小遊戲。<b>最難忘的是三人四足比賽……（用一兩段仔細寫）</b></div><div class="cc-note">次要的事一句帶過，最難忘的事寫得仔細。</div></div>
+</div>
+<svg class="illu narrow" viewBox="0 0 640 205" role="img" aria-label="詳寫和略寫的比例"><line x1="30" y1="86" x2="610" y2="86" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><g font-size="13" text-anchor="middle" fill="currentColor"><circle cx="80" cy="86" r="9" fill="#3d6a96"/><text x="80" y="62">到達公園</text><text x="80" y="114" opacity=".6">略寫</text><circle cx="180" cy="86" r="9" fill="#3d6a96"/><text x="180" y="62">玩小遊戲</text><text x="180" y="114" opacity=".6">略寫</text><circle cx="352" cy="86" r="50" fill="#fbebe5" stroke="#c96f53" stroke-width="2.4"/><text x="352" y="74" font-size="15" font-weight="700" fill="#c96f53">三人四足</text><text x="352" y="93" font-size="15" font-weight="700" fill="#c96f53">比賽</text><text x="352" y="112" font-size="12.5" fill="#c96f53">詳寫</text><circle cx="540" cy="86" r="9" fill="#3d6a96"/><text x="540" y="62">回家</text><text x="540" y="114" opacity=".6">略寫</text></g><g transform="translate(262,176)"><rect x="-28" y="-15" width="56" height="26" rx="13" fill="#fbebe5" stroke="#c96f53"/><text y="4" text-anchor="middle" font-size="13" fill="#c96f53">動作</text></g><g transform="translate(322,176)"><rect x="-28" y="-15" width="56" height="26" rx="13" fill="#fbebe5" stroke="#c96f53"/><text y="4" text-anchor="middle" font-size="13" fill="#c96f53">說話</text></g><g transform="translate(382,176)"><rect x="-28" y="-15" width="56" height="26" rx="13" fill="#fbebe5" stroke="#c96f53"/><text y="4" text-anchor="middle" font-size="13" fill="#c96f53">表情</text></g><g transform="translate(442,176)"><rect x="-28" y="-15" width="56" height="26" rx="13" fill="#fbebe5" stroke="#c96f53"/><text y="4" text-anchor="middle" font-size="13" fill="#c96f53">心情</text></g></svg>
+<div class="formula">先概述（略寫）　→　後細述（詳寫最重要的部分）</div></div>
+<div class="card"><div class="card-title"><span class="dot amber"></span>寫出自己的感受</div>
+<p>記敘自己經歷過的事，除了交代發生了甚麼，還要寫出<b>自己的感受</b>，例如開心、緊張、失望、感動。</p>
+<div class="feel"><span><i>😄</i>開心</span><span><i>😰</i>緊張</span><span><i>😞</i>失望</span><span><i>🤗</i>感動</span><span><i>😲</i>驚訝</span><span><i>😣</i>着急</span></div>
+<div class="compare-grid">
+  <div class="compare-card bad"><div class="cc-label">只寫事情</div><div class="cc-text">我吃了一口芒果雪糕。</div></div>
+  <div class="compare-card good"><div class="cc-label">加上感受</div><div class="cc-text">我吃了一口芒果雪糕，又涼又甜，整個人都精神起來。</div></div>
+</div></div>
+<div class="card"><div class="card-title"><span class="dot teal"></span>先寫大綱，再寫文章</div>
+<div class="flow">
+  <div class="flow-step"><b>簡介</b>時間、地方、成員、原因</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><b>概略</b>地方給人的整體感覺</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><b>重點</b>選一件事詳寫</div><div class="flow-arrow">→</div>
+  <div class="flow-step"><b>結尾</b>自己的感受</div>
+</div>
+<svg class="illu narrow" viewBox="0 0 640 270" role="img" aria-label="記敘文結構圖"><path d="M70 70 Q70 18 200 18 Q330 18 330 70Z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.6"/><g fill="#fff" opacity=".8"><ellipse cx="150" cy="40" rx="5" ry="2.5"/><ellipse cx="210" cy="32" rx="5" ry="2.5"/><ellipse cx="260" cy="44" rx="5" ry="2.5"/></g><path d="M64 74 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 v10 h-270z" fill="#8cc48a" stroke="#4e8a4e" stroke-width="1.2"/><rect x="60" y="92" width="280" height="96" rx="20" fill="#c96f53" stroke="#9c4f36" stroke-width="1.6"/><text x="200" y="148" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">重點</text><path d="M70 196 h260 q0 40 -40 40 h-180 q-40 0 -40 -40z" fill="#e8bd6a" stroke="#b7832a" stroke-width="1.6"/><g font-size="14" fill="currentColor"><line x1="340" y1="46" x2="372" y2="46" stroke="#b7832a"/><text x="380" y="42" font-weight="700">簡介</text><text x="380" y="60" font-size="12.5" opacity=".75">時間、地方、成員、原因</text><line x1="340" y1="80" x2="372" y2="86" stroke="#4e8a4e"/><text x="380" y="88" font-weight="700">概略</text><text x="420" y="88" font-size="12.5" opacity=".75">用一兩句寫出地方給人的整體感覺</text><line x1="340" y1="140" x2="372" y2="140" stroke="#c96f53"/><text x="380" y="136" font-weight="700" fill="#c96f53">重點（寫得最多）</text><text x="380" y="155" font-size="12.5" opacity=".75">選一件事詳寫，寫出動作、說話、表情和心情</text><line x1="340" y1="216" x2="372" y2="216" stroke="#b7832a"/><text x="380" y="212" font-weight="700">結尾</text><text x="380" y="230" font-size="12.5" opacity=".75">自己的感受</text></g></svg>
+<p>描寫地方的整體感覺時，可以用這些詞語：</p>
+<div class="chips"><span class="chip">人來人往</span><span class="chip">冷清</span><span class="chip">熱鬧非常</span><span class="chip">扶老攜幼</span><span class="chip">樂也融融</span></div></div>
+<div class="section-header practice" id="s12"><div class="sh-icon">✏️</div><div class="sh-title">練習八　選詞成文</div><div class="sh-chap">CHAPTER 12</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">從方框中選出適當的詞語，把代表字母填在橫線上，完成下文。每個詞語只可用一次。（每空2分，共20分）</div>
+<div class="wordbank"><span><b>A.</b> 益智</span><span><b>B.</b> 難忘</span><span><b>C.</b> 到達</span><span><b>D.</b> 許多</span><span><b>E.</b> 表演</span><span><b>F.</b> 熱鬧</span><span><b>G.</b> 學習</span><span><b>H.</b> 花多眼亂</span><span><b>I.</b> 急不及待</span><span><b>J.</b> 一年一度</span></div>
+<div class="qbox"><span class="mark">（20分）</span><div class="passage"><svg class="p-illu" viewBox="0 0 120 96" aria-hidden="true"><rect x="14" y="70" width="62" height="14" rx="2" fill="#3d6a96"/><rect x="20" y="56" width="54" height="14" rx="2" fill="#c96f53"/><rect x="16" y="42" width="58" height="14" rx="2" fill="#2f8a84"/><g stroke="#fff" stroke-opacity=".6"><line x1="22" y1="77" x2="66" y2="77"/><line x1="26" y1="63" x2="66" y2="63"/><line x1="22" y1="49" x2="66" y2="49"/></g><path d="M92 86 q-4 -18 2 -40" stroke="#888" stroke-width="1" fill="none"/><ellipse cx="96" cy="30" rx="14" ry="17" fill="#e8bd6a"/><path d="M93 46 l3 4 l3 -4z" fill="#e8bd6a"/><ellipse cx="91" cy="24" rx="4" ry="6" fill="#fff" opacity=".5"/></svg><div class="p-title">記一次家庭日</div><p>又是<span class="blank">（1）</span>的書展了，今年跟往年一樣<span class="blank">（2）</span>。我跟爸爸和媽媽一早便<span class="blank">（3）</span>會場。一進入會場，我便<span class="blank">（4）</span>地嚷着要去看兒童刊物。場地中展出了很多<span class="blank">（5）</span>的兒童讀物，林林種種，真令人<span class="blank">（6）</span>。爸爸和媽媽買了一套<span class="blank">（7）</span>英語的教材給我。這套教材設計精美，附有<span class="blank">（8）</span>生字咭呢！書展內有卡通人物巡遊<span class="blank">（9）</span>，我還和他們合照了呢！這次書展真令我<span class="blank">（10）</span>！</p></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1）J　一年一度<br>（2）F　熱鬧<br>（3）C　到達<br>（4）I　急不及待<br>（5）A　益智<br>（6）H　花多眼亂<br>（7）G　學習<br>（8）D　許多<br>（9）E　表演<br>（10）B　難忘</div></div></div>
+<div class="section-header practice" id="s13"><div class="sh-icon">✏️</div><div class="sh-title">練習九　分析範文</div><div class="sh-chap">CHAPTER 13</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">細讀下文（即練習八完成後的文章），回答問題。（每題2分，共20分）</div>
+<div class="passage"><svg class="p-illu" viewBox="0 0 120 96" aria-hidden="true"><rect x="14" y="70" width="62" height="14" rx="2" fill="#3d6a96"/><rect x="20" y="56" width="54" height="14" rx="2" fill="#c96f53"/><rect x="16" y="42" width="58" height="14" rx="2" fill="#2f8a84"/><g stroke="#fff" stroke-opacity=".6"><line x1="22" y1="77" x2="66" y2="77"/><line x1="26" y1="63" x2="66" y2="63"/><line x1="22" y1="49" x2="66" y2="49"/></g><path d="M92 86 q-4 -18 2 -40" stroke="#888" stroke-width="1" fill="none"/><ellipse cx="96" cy="30" rx="14" ry="17" fill="#e8bd6a"/><path d="M93 46 l3 4 l3 -4z" fill="#e8bd6a"/><ellipse cx="91" cy="24" rx="4" ry="6" fill="#fff" opacity=".5"/></svg><div class="p-title">記一次家庭日</div><p>又是<u class="fill">一年一度</u>的書展了，今年跟往年一樣<u class="fill">熱鬧</u>。我跟爸爸和媽媽一早便<u class="fill">到達</u>會場。一進入會場，我便<u class="fill">急不及待</u>地嚷着要去看兒童刊物。場地中展出了很多<u class="fill">益智</u>的兒童讀物，林林種種，真令人<u class="fill">花多眼亂</u>。爸爸和媽媽買了一套<u class="fill">學習</u>英語的教材給我。這套教材設計精美，附有<u class="fill">許多</u>生字咭呢！書展內有卡通人物巡遊<u class="fill">表演</u>，我還和他們合照了呢！這次書展真令我<u class="fill">難忘</u>！</p></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">1.</span>寫出文章的<b>時間</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>一年一度書展舉行期間的一天早上</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">2.</span>寫出文章的<b>地點</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>書展會場</div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">3.</span>寫出文章的<b>人物</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>我、爸爸、媽媽<br><span class="small">另寫卡通人物不扣分。</span></div></div></div>
+<div class="qbox compact"><span class="mark">（2分）</span><span class="qn">4.</span>寫出文章記的是甚麼<b>事情</b>。<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>我和爸爸媽媽一起去逛書展。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">5.</span>「我跟爸爸和媽媽一早便到達會場。」這一句交代了哪三個要素？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>時間（一早）、人物（我、爸爸、媽媽）、地點（會場）<br><span class="small">答對三項得2分，答對兩項得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">6.</span>文中哪些地方是<b>略寫</b>？<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>到達會場、場地展出很多兒童讀物、卡通人物巡遊表演和合照，都只用一句帶過。<br><span class="small">答其中兩項即可得2分，答一項得1分。</span></div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">7.</span>文中哪些地方是<b>詳寫</b>？<div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>爸爸媽媽買英語教材一事（1分）。作者除了交代買教材，還寫出教材設計精美、附有許多生字咭（1分）。</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">8.</span>文中哪一句寫出「我」很心急？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>「一進入會場，我便急不及待地嚷着要去看兒童刊物。」</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">9.</span>作者對這次書展有甚麼感覺？<div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>開心、興奮，覺得這次書展令人難忘</div></div></div>
+<div class="qbox "><span class="mark">（2分）</span><span class="qn">10.</span>如果要把這篇文章寫得更好，你會選哪一件事詳寫？試補寫兩三句。<div class="line"></div><div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（示例）和卡通人物合照：巡遊隊伍走過來時，我擠到最前面，大聲叫他們的名字。小熊向我揮手，還摸摸我的頭。拍照時，我笑得合不攏嘴。<br><span class="small">評分：選定一件事（1分）；能加入動作、說話或感受，句子通順（1分）。</span></div></div></div>
+<div class="section-header practice" id="s14"><div class="sh-icon">📝</div><div class="sh-title">寫作任務　記一次家庭日</div><div class="sh-chap">CHAPTER 14</div></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="qsub">第一步：完成大綱</div>
+<div class="qbox"><span class="mark">（大綱）</span><table class="outline"><tr><th rowspan="2" class="c">簡介</th><td>時間：<span class="blank l"></span></td><td>地方：<span class="blank l"></span></td></tr><tr><td>成員：<span class="blank l"></span></td><td>原因：<span class="blank l"></span></td></tr><tr><th class="c">概略</th><td colspan="2">介紹地方的整體感覺：<div class="line"></div><div class="line"></div><div class="small">可用：人來人往／冷清／熱鬧非常／扶老攜幼／樂也融融</div></td></tr><tr><th class="c">重點</th><td colspan="2">文章中心（選一件事詳寫）　主題：<span class="blank l"></span><div class="line"></div><div class="line"></div></td></tr><tr><th class="c">結尾</th><td colspan="2">自己的感覺：<div class="line"></div><div class="line"></div></td></tr></table><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（示例）<br><b>簡介</b>　時間：上星期日　地方：西貢郊野公園　成員：爸爸、媽媽、妹妹和我　原因：參加爸爸公司的家庭日<br><b>概略</b>　公園裏人來人往，有人扶老攜幼，有人在草地上野餐，熱鬧非常。<br><b>重點</b>　主題：三人四足比賽。比賽途中妹妹絆倒，大家一起喊口號，一步一步走到終點。<br><b>結尾</b>　雖然只得第三名，但一家人都很開心；明白一家人同心合力就能克服困難。</div></div></div>
+<div class="qsub">第二步：家課——以「記一次家庭日」為題，寫一篇記敘文。</div>
+<div class="qbox"><span class="mark">（作文）</span><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span><div class="essay"><div class="p-title">記一次家庭日（範文）</div>
+<p>上星期日，我和爸爸、媽媽、妹妹到西貢郊野公園，參加爸爸公司舉辦的家庭日。</p>
+<p>早上九時，我們到達公園。那裏人來人往，有些人扶老攜幼，有些人坐在草地上野餐，熱鬧非常。</p>
+<p>最難忘的是三人四足比賽。爸爸用布條把我們三個人相鄰的腳綁在一起，哨子一響，我們便向前衝。跑到一半，妹妹被一塊小石絆倒了，我們三個人一起跌在草地上。我看見別的隊伍一隊一隊跑過，心裏很着急。爸爸卻笑着說：「不要緊，我們一起喊『一、二』！」我們跟着口號，一步一步地向前走。最後雖然只得第三名，但大家都笑得合不攏嘴。</p>
+<p>傍晚，我們拿着獎品回家。這次家庭日讓我明白，只要一家人同心合力，就能克服困難。我希望明年還可以參加。</p></div><span class="small">評分重點：第一段交代時間、地點、人物、事情；有略寫和詳寫，詳寫部分有動作、說話、心情；結尾寫出自己的感受；標點正確，句子通順。</span></div></div></div>
+<footer style="margin-top:2rem; padding:1.2rem 1.5rem; background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); text-align:center;">
+  <div style="font-size:12px; color:var(--color-text-secondary); line-height:1.9;">
+    <span style="font-weight:500; color:var(--color-text-primary);">© 潘SIR中文教室</span><br>
+    版權歸潘SIR中文教室所有，未經允許，嚴禁以任何形式進行複製、印刷、轉載、轉售、營利或分享。<br>如需使用，請事先取得潘SIR中文教室的書面同意。
+  </div>
+</footer>
+</div>
+<div class="toolbar" id="toolbar">
+  <div class="tb-menu">
+    <button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button>
+    <button type="button" class="tb-btn" onclick="printVersion('student')">🖨 列印學生版（不含答案）</button>
+    <button type="button" class="tb-btn" onclick="printVersion('teacher')">🖨 列印教師版（含答案）</button>
+  </div>
+  <button type="button" class="tb-btn primary" onclick="document.getElementById('toolbar').classList.toggle('open')">⚙ 答案及列印</button>
+</div>
+<script>
+function showOne(w,show){
+  var a=w.querySelector('.ans'),b=w.querySelector('.ans-btn');
+  a.hidden=!show; b.textContent=show?'🙈 隱藏答案':'👁 顯示答案'; b.classList.toggle('on',show);
+}
+function allShown(){
+  return [].every.call(document.querySelectorAll('.ans-wrap .ans'),function(a){return !a.hidden;});
+}
+function syncAll(){
+  var s=allShown();
+  document.querySelectorAll('.ans-all').forEach(function(b){b.textContent=s?'🙈 全部隱藏答案':'👁 全部顯示答案';});
+}
+function toggleAns(btn){
+  var w=btn.parentNode; showOne(w,w.querySelector('.ans').hidden); syncAll();
+}
+function setAll(show){
+  document.querySelectorAll('.ans-wrap').forEach(function(w){showOne(w,show);}); syncAll();
+}
+function printVersion(v){
+  document.body.classList.remove('print-student','print-teacher');
+  document.body.classList.add('print-'+v);
+  var done=function(){document.body.classList.remove('print-student','print-teacher');window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  window.print();
+}
+
+</script>
+</body>
+</html>
