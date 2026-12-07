@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="pansir-category" content="閱讀"><meta name="pansir-type" content="筆記">
+<title>看動作，猜心意 —— 閱讀理解情感題解讀教學（小四）｜潘SIR中文教室</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap');
+:root{
+  --color-text-primary:#1a1a1a;--color-text-secondary:#555;--color-background-primary:#ffffff;--color-background-secondary:#f5f5f3;
+  --color-border-tertiary:rgba(0,0,0,0.1);--border-radius-md:8px;--border-radius-lg:12px;
+  --purple:#6d55d6;--purple-bg:#f1edfe;--teal:#0f8b8d;--teal-bg:#e3f4f4;--coral:#d9623b;--coral-bg:#fdeee8;
+  --amber:#b97f08;--amber-bg:#fdf4e0;--pink:#c84a7c;--pink-bg:#fbe9f1;--blue:#2f6fb5;--blue-bg:#e8f0fa;
+  --green:#2e8b57;--green-bg:#e6f4ec;--red:#c0392b;--red-bg:#fbeaea;
+  --hero-bg:#4F6072;--hero-text:241,234,223;
+}
+@media (prefers-color-scheme:dark){
+  :root{--color-text-primary:#ececec;--color-text-secondary:#aaa;--color-background-primary:#1e1f22;--color-background-secondary:#151618;
+  --color-border-tertiary:rgba(255,255,255,0.12);
+  --purple:#a796ff;--purple-bg:#2a2540;--teal:#4cc3c5;--teal-bg:#173133;--coral:#f08a64;--coral-bg:#3a241c;
+  --amber:#e8b44a;--amber-bg:#3a2f17;--pink:#f07aa8;--pink-bg:#3a1f2b;--blue:#79a9e6;--blue-bg:#1b2738;
+  --green:#5fc48c;--green-bg:#173024;--red:#ef7a6d;--red-bg:#3a1d1a;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-background-secondary);color:var(--color-text-primary);font-family:'Noto Sans TC',sans-serif;font-size:14px;line-height:1.8}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+.hero{position:relative;overflow:hidden;background-color:var(--hero-bg);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'><g fill='%23F1EADF'><path fill-opacity='.07' d='M0 160V110q40-30 80-8t70-30q30-20 60 6t60-14q40-30 70 4t60 10v92z'/><path fill-opacity='.10' d='M120 160v-34q30-22 60-6t50-14q30-16 60 8t50 6t60-4v44z'/><g fill-opacity='.14'><rect x='300' y='58' width='10' height='48'/><path d='M290 62h30l-15-14zM292 76h26l-13-11zM293 90h24l-12-10zM294 104h22l-11-9z'/></g></g><g stroke='%23F1EADF' stroke-opacity='.12' stroke-width='1' fill='none'><path d='M40 148h60M140 142h90M260 150h80M90 156h50'/></g></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><path d='M6 6h44v44H14V14h28v28H22V22h12v12' fill='none' stroke='%23F1EADF' stroke-opacity='.045' stroke-width='1.2'/></svg>"),linear-gradient(135deg,rgba(255,255,255,.04),rgba(0,0,0,.12));background-repeat:no-repeat,repeat,no-repeat;background-position:right bottom,0 0,0 0;background-size:420px auto,56px 56px,100% 100%;color:rgb(var(--hero-text));border-radius:var(--border-radius-lg);padding:38px 30px 42px;margin-bottom:20px}.hero::after{content:'';position:absolute;left:30px;bottom:22px;width:56px;height:2px;background:#D9B07C;opacity:.8}
+.hero-tag{display:inline-block;border:1px solid rgba(var(--hero-text),.3);color:rgba(var(--hero-text),.65);border-radius:999px;padding:2px 14px;font-size:12px;letter-spacing:2px}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:30px;line-height:1.45;margin:12px 0 6px;color:rgb(var(--hero-text))}
+.hero .sub{font-size:14px;color:rgba(var(--hero-text),.5)}
+.hero p{margin:10px 0 0;font-size:13px;color:rgba(var(--hero-text),.5)}
+.toc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:24px}
+.toc-title{font-weight:700;margin-bottom:6px}
+.toc-item{display:block;color:var(--color-text-primary);text-decoration:none;padding:3px 0}
+.toc-item:hover{color:var(--blue)}
+.toc-num{display:inline-block;width:32px;color:var(--blue);font-weight:700}
+.toc-ex{padding-left:22px!important;font-size:13px;color:var(--color-text-secondary)!important}.toc-sep{font-size:12px;color:var(--color-text-secondary);margin:8px 0 2px;letter-spacing:1px}
+.section-header{display:flex;align-items:center;gap:12px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--color-border-tertiary)}
+.sh-icon{font-size:24px}
+.sh-title{font-family:'Noto Serif TC',serif;font-size:21px;font-weight:700;flex:1}
+.sh-num{font-size:11px;letter-spacing:2px;color:var(--color-text-secondary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:14px}
+.card h3{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--purple)}
+.dot.teal{background:var(--teal)}.dot.coral{background:var(--coral)}.dot.amber{background:var(--amber)}.dot.pink{background:var(--pink)}.dot.blue{background:var(--blue)}.dot.green{background:var(--green)}.dot.red{background:var(--red)}
+.card p{margin:6px 0}
+.example-box{background:var(--purple-bg);border-left:4px solid var(--purple);border-radius:var(--border-radius-md);padding:10px 14px;margin:10px 0}
+.example-box.teal{background:var(--teal-bg);border-color:var(--teal)}.example-box.coral{background:var(--coral-bg);border-color:var(--coral)}
+.example-box.amber{background:var(--amber-bg);border-color:var(--amber)}.example-box.pink{background:var(--pink-bg);border-color:var(--pink)}
+.example-label{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--color-text-secondary);margin-bottom:2px}
+.example-text{font-family:'Noto Serif TC',serif;font-size:15px}
+.alert{display:flex;gap:10px;border-radius:var(--border-radius-md);padding:10px 14px;margin:10px 0}
+.alert-icon{font-size:18px}
+.alert-label{font-weight:700;font-size:13px}
+.alert.tip{background:var(--blue-bg)}.alert.tip .alert-label{color:var(--blue)}
+.alert.warn{background:var(--red-bg)}.alert.warn .alert-label{color:var(--red)}
+.alert.success{background:var(--green-bg)}.alert.success .alert-label{color:var(--green)}
+.alert.amber{background:var(--amber-bg)}.alert.amber .alert-label{color:var(--amber)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.compare-card{border-radius:var(--border-radius-md);padding:10px 14px;font-size:13.5px}
+.compare-card.bad{background:var(--red-bg);border-top:3px solid var(--red)}
+.compare-card.good{background:var(--green-bg);border-top:3px solid var(--green)}
+.compare-card .cl{font-weight:700;margin-bottom:4px}
+.compare-card.bad .cl{color:var(--red)}.compare-card.good .cl{color:var(--green)}
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;margin:10px 0}
+.flow-step{flex:1;min-width:120px;background:var(--blue-bg);border-radius:var(--border-radius-md);padding:8px 12px;font-size:13.5px}
+.flow-step b{display:block;color:var(--blue)}
+.flow-arrow{display:flex;align-items:center;color:var(--color-text-secondary);font-weight:700}
+.keyword-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0}
+.kw{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px}
+.kw-word{font-weight:700;color:var(--teal)}
+.kw-def{font-size:13px;color:var(--color-text-secondary)}
+.formula{background:#2f3e46;color:#f3f3f3;border-radius:var(--border-radius-md);padding:12px 16px;margin:10px 0;font-size:15px;text-align:center}
+.formula b{color:#ffd58a}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;background:var(--color-background-primary)}
+th,td{border:0.5px solid var(--color-border-tertiary);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--color-background-secondary);white-space:nowrap}
+td.c{white-space:nowrap}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.ck{border-radius:var(--border-radius-md);padding:6px 10px;font-size:13.5px}
+.ck.t{background:var(--blue-bg);border:1px solid var(--blue)}
+.ck.k{background:var(--amber-bg);border:1px dashed var(--amber)}
+.ck.r{background:var(--green-bg);border:1px solid var(--green);font-weight:700}
+.ca{color:var(--color-text-secondary);font-weight:700}
+.legend{font-size:12px;color:var(--color-text-secondary)}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin:0 4px 0 10px}
+.hl-t{background:var(--blue-bg);padding:0 3px;border-radius:3px}
+.hl-k{background:var(--amber-bg);padding:0 3px;border-radius:3px}
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:12px 0 4px;font-size:15px}
+.scene .p{text-align:center;padding:6px 12px;border-radius:var(--border-radius-md)}
+.scene .dry{background:var(--green-bg)}.scene .wet{background:var(--blue-bg)}
+.scene .umb{font-size:34px;line-height:1}
+.scene-cap{text-align:center;font-size:12.5px;color:var(--color-text-secondary)}
+.qsub{font-weight:700;margin:16px 0 8px;color:var(--coral)}
+.qbox{background:var(--color-background-primary);border-left:4px solid var(--amber);border-radius:var(--border-radius-md);padding:12px 16px;margin-bottom:12px}
+.qn{font-weight:700;margin-right:4px}
+.mark{color:var(--color-text-secondary);font-size:12.5px;margin-left:4px}
+.line{border-bottom:1px solid #bbb;height:28px}
+.blank{display:inline-block;border-bottom:1px solid #888;min-width:90px;height:1.2em;vertical-align:bottom}
+.blank.s{min-width:60px}.blank.l{min-width:180px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:6px 0}
+.excerpt{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 22px;margin:10px 0 16px;font-family:'Noto Serif TC',serif;font-size:15px;line-height:2}
+.excerpt h4{text-align:center;margin:0 0 6px;font-size:17px}
+.excerpt p{margin:4px 0;text-indent:2em}
+.excerpt .src{text-align:right;font-size:12.5px;color:var(--color-text-secondary);text-indent:0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.bank span{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:1px 14px}
+.ans-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-bg);border-radius:var(--border-radius-md);padding:8px 14px;margin:0 0 14px;font-size:13px;color:var(--color-text-secondary)}
+.ans-wrap{margin-top:10px}
+.ans-btn{font:inherit;font-size:12.5px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:3px 14px;cursor:pointer}
+.ans-btn.on{background:var(--green);color:#fff}
+.ans{background:var(--green-bg);border-left:4px solid var(--green);border-radius:var(--border-radius-md);padding:10px 14px;margin:8px 0 0;font-size:14px}
+.ans-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:1px;margin-right:6px}
+.toolbar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tb-menu{display:none;flex-direction:column;gap:6px;align-items:flex-end}
+.toolbar.open .tb-menu{display:flex}
+.tb-btn{font:inherit;font-size:13px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary);border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tb-btn.primary{background:#2f5f6e;color:#fff;border:none}
+
+.say{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.mascot{flex:0 0 54px;width:54px;height:54px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='30' cy='36' r='20' fill='%23FBE3C8' stroke='%23533' stroke-width='2'/><path d='M8 26 Q30 2 52 26 Z' fill='%23B07A4A' stroke='%23533' stroke-width='2'/><rect x='6' y='24' width='48' height='6' rx='3' fill='%238A5A32' stroke='%23533' stroke-width='2'/><circle cx='23' cy='37' r='2.6' fill='%23333'/><circle cx='37' cy='37' r='2.6' fill='%23333'/><path d='M23 45 Q30 50 37 45' stroke='%23333' stroke-width='2' fill='none' stroke-linecap='round'/><circle cx='18' cy='43' r='3' fill='%23F7B0A0' opacity='.7'/><circle cx='42' cy='43' r='3' fill='%23F7B0A0' opacity='.7'/><circle cx='50' cy='50' r='8' fill='%23D6EEF8' stroke='%23533' stroke-width='2.5'/><line x1='56' y1='56' x2='62' y2='62' stroke='%23533' stroke-width='4' stroke-linecap='round'/></svg>") center/contain no-repeat}
+.bubble{position:relative;background:var(--amber-bg);border:2px solid var(--amber);border-radius:16px;padding:9px 14px;font-size:14px}
+.bubble:before{content:'';position:absolute;left:-10px;top:16px;border:8px solid transparent;border-right-color:var(--amber)}
+.bubble b.who{display:block;font-size:12px;color:var(--amber);letter-spacing:1px}
+.emoji-strip{font-size:30px;letter-spacing:6px;text-align:center;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 0;margin:6px 0 2px}
+.stepcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stepcard{background:var(--color-background-primary);border:2px solid var(--blue);border-radius:14px;padding:10px 12px;text-align:center}
+.stepcard .ic{font-size:34px;line-height:1.2}
+.stepcard b{display:block;color:var(--blue);margin:2px 0}
+.stepcard small{color:var(--color-text-secondary)}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.mood{border-radius:14px;padding:10px;text-align:center;background:var(--pink-bg)}
+.mood .face{font-size:38px;line-height:1.2}
+.mood b{display:block;font-size:16px;color:var(--pink)}
+.mood small{font-size:12.5px;color:var(--color-text-secondary)}
+.mags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
+.mag{text-align:center}
+.mag .lens{width:84px;height:84px;margin:0 auto;border:6px solid #6b4a2b;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font:700 22px 'Noto Serif TC',serif;color:var(--blue);position:relative}
+.mag .lens:after{content:'';position:absolute;width:10px;height:34px;background:#6b4a2b;border-radius:5px;right:-14px;bottom:-26px;transform:rotate(-45deg)}
+.mag small{display:block;margin-top:18px;font-size:13px;color:var(--color-text-secondary)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0}
+.vs .side{border-radius:14px;padding:10px;text-align:center}
+.vs .mouth{background:var(--red-bg)}.vs .body{background:var(--green-bg)}
+.vs .side .ic{font-size:34px}
+.vs .mid{text-align:center;font-weight:700;font-size:20px;color:var(--color-text-secondary)}
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.panel{border:2.5px solid var(--color-text-primary);border-radius:6px;padding:8px;text-align:center;background:var(--color-background-primary);min-height:110px}
+.panel .ic{font-size:36px;line-height:1.3}
+.panel small{display:block;font-size:12.5px}
+.panel.q{background:var(--amber-bg);border-style:dashed}
+.panel.q .ic{font-size:44px;color:var(--amber);font-weight:700}
+.ladder{display:flex;align-items:flex-end;gap:8px;margin:12px 0}
+.rung{flex:1;border-radius:10px 10px 4px 4px;padding:8px;color:#fff;font-size:13px}
+.rung b{display:block;font-size:18px}
+.figure-svg,.chart-svg{display:block;margin:8px auto;max-width:100%}
+@media (max-width:600px){.vs{grid-template-columns:1fr}.comic{grid-template-columns:1fr}}
+@media print{.say,.stepcard,.mood,.panel,.vs,.ladder,.emoji-strip{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}}
+@media (max-width:600px){.compare-grid,.opts{grid-template-columns:1fr}.hero h1{font-size:24px}}
+@media print{
+  @page{margin:12mm 10mm}
+  body{background:white;color:#1a1a1a}
+  .wrap{max-width:100%;padding:0}
+  .toc{display:none}
+  a{color:inherit;text-decoration:none}
+  .card,.qbox,.example-box,.alert,.formula,.chain,.excerpt{page-break-inside:avoid}
+  .section-header{page-break-before:always;page-break-after:avoid}
+  .section-header.first{page-break-before:auto}
+  .hero{page-break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section-divider,.qsub{page-break-after:avoid}
+  .formula,.ck,.example-box,.alert,.compare-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar,.ans-bar,.ans-btn{display:none!important}
+  .ans-wrap{margin-top:6px}
+  body.print-student .ans-wrap{display:none!important}
+  body.print-teacher .ans{display:block!important}
+  .ans{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><div class="hero-tag">閱讀教學筆記</div><h1>看動作，猜心意 ——<br>閱讀理解情感題解讀教學（小四）</h1><div class="sub">小四　閱讀理解　推論與引證</div><p>潘SIR中文教室編撰</p></div>
+<nav class="toc"><div class="toc-title">目錄</div><a class="toc-item" href="#s1"><span class="toc-num">01</span>學習路線：閱讀小偵探上任</a><a class="toc-item" href="#s2"><span class="toc-num">02</span>第一章：發生了甚麼事？</a><a class="toc-item toc-ex" href="#s3"><span class="toc-num">03</span>練習一：發生了甚麼事？</a><a class="toc-item" href="#s4"><span class="toc-num">04</span>第二章：他的心情怎樣？</a><a class="toc-item toc-ex" href="#s5"><span class="toc-num">05</span>練習二：他的心情怎樣？</a><a class="toc-item" href="#s6"><span class="toc-num">06</span>第三章：四種描寫</a><a class="toc-item toc-ex" href="#s7"><span class="toc-num">07</span>練習三：四種描寫</a><a class="toc-item" href="#s8"><span class="toc-num">08</span>第四章：他是個怎樣的人？</a><a class="toc-item toc-ex" href="#s9"><span class="toc-num">09</span>練習四：他是個怎樣的人？</a><a class="toc-item" href="#s10"><span class="toc-num">10</span>第五章：留意「還」和「又」</a><a class="toc-item toc-ex" href="#s11"><span class="toc-num">11</span>練習五：留意「還」和「又」</a><a class="toc-item" href="#s12"><span class="toc-num">12</span>第六章：猜一猜，接着會怎樣？</a><a class="toc-item toc-ex" href="#s13"><span class="toc-num">13</span>練習六：猜一猜，接着會怎樣？</a><a class="toc-item" href="#s14"><span class="toc-num">14</span>第七章：寫出完整的答案</a><a class="toc-item toc-ex" href="#s15"><span class="toc-num">15</span>練習七：寫出完整的答案</a><a class="toc-item" href="#s16"><span class="toc-num">16</span>示範篇章：《爸爸的飯盒》</a><a class="toc-item toc-ex" href="#s17"><span class="toc-num">17</span>綜合練習：《豆豆住了三天》</a></nav>
+<div class="section-header first" id="s1"><span class="sh-icon">🗺️</span><span class="sh-title">學習路線：閱讀小偵探上任</span><span class="sh-num">CHAPTER 01</span></div>
+<div class="card">
+  <h3><span class="dot blue"></span>認識你的拍檔：小探</h3>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・自我介紹</b>你好，我是閱讀小偵探「小探」。故事裏常有這樣的句子：「窗外打雷了，弟弟用被子蓋着頭，一動也不動。」作者沒有寫弟弟害怕，我們要從他的動作猜出來。</div></div>
+  <p>讀故事時，偵探會問三個問題：</p>
+  <div class="stepcards">
+    <div class="stepcard"><div class="ic">🔎</div><b>問題一</b>發生了甚麼事？</div>
+    <div class="stepcard"><div class="ic">💭</div><b>問題二</b>他的心情怎樣？</div>
+    <div class="stepcard"><div class="ic">🧑</div><b>問題三</b>他是個怎樣的人？</div>
+  </div>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>查案三步</h3>
+  <p>每個例子，都用這三步來查：</p>
+  <div class="stepcards">
+    <div class="stepcard"><div class="ic">✏️</div><b>① 圈動作</b>把人物做的事圈出來<br><small>他做了甚麼？</small></div>
+    <div class="stepcard"><div class="ic">🤔</div><b>② 想一想</b>人在甚麼時候會這樣做？<br><small>你自己會不會這樣做？</small></div>
+    <div class="stepcard"><div class="ic">💡</div><b>③ 說答案</b>說出答案和線索<br><small>從哪裏看出來？</small></div>
+  </div>
+  <table>
+    <tr><th>章節</th><th>學會甚麼</th></tr>
+    <tr><td class="c">第一章</td><td>從動作猜出發生了甚麼事</td></tr>
+    <tr><td class="c">第二章</td><td>從動作猜出人物的心情</td></tr>
+    <tr><td class="c">第三章</td><td>分得出動作、神態、語言、外貌描寫</td></tr>
+    <tr><td class="c">第四章</td><td>從動作看出人物的性格</td></tr>
+    <tr><td class="c">第五章</td><td>留意「還」和「又」</td></tr>
+    <tr><td class="c">第六章</td><td>猜一猜接着會怎樣</td></tr>
+    <tr><td class="c">第七章</td><td>寫出完整的答案：答案＋引證</td></tr>
+  </table>
+</div>
+
+<div class="section-header" id="s2"><span class="sh-icon">🔎</span><span class="sh-title">第一章：發生了甚麼事？</span><span class="sh-num">CHAPTER 02</span></div>
+<div class="card">
+  <h3><span class="dot blue"></span>動作會告訴你發生了甚麼</h3>
+  <p>作者有時不直接寫發生了甚麼事，只寫人物在做甚麼。我們看動作，就能猜出來。</p>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>例一：拿着毛巾的哥哥</h3>
+  <div class="example-box"><div class="emoji-strip">🧖 🚿 🚪</div><div class="example-label">讀一讀</div><div class="example-text">哥哥拿着毛巾，一邊擦頭髮，一邊從浴室走出來。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「拿着毛巾」、「擦頭髮」、「從浴室走出來」</td></tr>
+    <tr><td class="c">② 想一想</td><td>人在甚麼時候會一邊擦頭髮，一邊從浴室出來？洗完頭或洗完澡之後。</td></tr>
+    <tr><td class="c">③ 說答案</td><td>哥哥剛洗完澡（或洗完頭）。因為他「從浴室走出來」，還在「擦頭髮」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>例二：站在椅子上的爸爸</h3>
+  <div class="example-box"><div class="emoji-strip">🪑 🔨 🖼️</div><div class="example-label">讀一讀</div><div class="example-text">爸爸站在椅子上，一手拿着鎚子，一手按着牆上的一幅畫。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「站在椅子上」、「拿着鎚子」、「按着牆上的一幅畫」</td></tr>
+    <tr><td class="c">② 想一想</td><td>拿着鎚子，又按着牆上的畫，是在做甚麼？在牆上釘釘子，把畫掛好。</td></tr>
+    <tr><td class="c">③ 說答案</td><td>爸爸正在掛畫。因為他「拿着鎚子」，又「按着牆上的一幅畫」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>例三：彎下身子的同學</h3>
+  <div class="example-box"><div class="emoji-strip">🏫 🏃 🏁</div><div class="example-label">讀一讀</div><div class="example-text">操場上，四個同學站在白線後面。老師說：「預備——」他們馬上彎下身子，雙眼望着前方。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「站在白線後面」、「彎下身子」、「雙眼望着前方」；老師說「預備」</td></tr>
+    <tr><td class="c">② 想一想</td><td>站在白線後，聽到「預備」就彎身，是甚麼比賽要開始了？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>同學們準備賽跑。因為他們「站在白線後面」，聽到老師說「預備」，就「彎下身子，雙眼望着前方」。</td></tr>
+  </table>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・偵探小提示</b>一個動作可能有很多意思。找到兩三個動作，把它們放在一起想，答案就更準確。</div></div>
+</div>
+
+<div class="section-header" id="s3"><span class="sh-icon">1️⃣</span><span class="sh-title">練習一：發生了甚麼事？</span><span class="sh-num">CHAPTER 03</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 5 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>「媽媽戴上手套，打開焗爐，香噴噴的氣味飄滿了廚房。」媽媽正在：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 洗碗</div><div>B. 焗食物</div><div>C. 掃地</div><div>D. 煮麪</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">「戴上手套」、「打開焗爐」，還有香味飄出來。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「弟弟坐在牙醫的椅子上，張大了嘴巴。」弟弟正在：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 唱歌</div><div>B. 吃東西</div><div>C. 檢查牙齒</div><div>D. 打呵欠</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">他坐在「牙醫的椅子上」，「張大了嘴巴」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「姐姐把衣服、牙刷和毛巾放進行李箱，又把護照放進背包。」姐姐準備：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 去外地旅行</div><div>B. 去學校上課</div><div>C. 去公園跑步</div><div>D. 去超市買菜</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">收拾「行李箱」，又帶「護照」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「大家一起關燈，小明對着蠟燭許了願，然後用力一吹。」大家最可能在：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 停電</div><div>B. 上課</div><div>C. 看電影</div><div>D. 慶祝生日</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">「對着蠟燭許了願」、「用力一吹」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「婆婆拿着一張紙，一邊走一邊看，把白菜、雞蛋和豆腐放進手推車。」婆婆正在：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 寫信給朋友</div><div>B. 按清單購物</div><div>C. 做數學功課</div><div>D. 看今天報紙</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">一邊看紙，一邊把東西放進「手推車」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「爺爺坐在河邊，手裏拿着魚竿，眼睛一直盯着水面。」爺爺正在做甚麼？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）爺爺正在釣魚。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「小玲把一張張畫貼在禮堂的牆上，又在門口放了一塊牌子，寫着『四年級畫展』。」小玲正在做甚麼？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）小玲正在佈置畫展（或準備四年級畫展）。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「哥哥穿上球衣，拿起足球，對媽媽說：『六點前回來。』」哥哥準備去做甚麼？試寫出一個線索。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）哥哥準備去踢足球（1分）。任寫一個線索：「穿上球衣」；「拿起足球」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「放學後，小華的雨衣濕淋淋的，鞋子也沾滿了泥水。」放學時發生了甚麼事？試寫出一個線索。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）放學時下雨了（1分）。任寫一個線索：「雨衣濕淋淋的」；「鞋子也沾滿了泥水」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「課室裏很安靜，同學們低着頭，在紙上寫字。老師在座位之間慢慢走着，不時看看手錶。」課室裏發生了甚麼事？試寫出兩個線索。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）同學們正在考試或測驗（1分）。任寫兩個線索，每個1分：課室「很安靜」；同學「低着頭，在紙上寫字」；老師「在座位之間慢慢走着」；老師「不時看看手錶」。</div></div>
+</div>
+<div class="section-header" id="s4"><span class="sh-icon">💭</span><span class="sh-title">第二章：他的心情怎樣？</span><span class="sh-num">CHAPTER 04</span></div>
+<div class="card">
+  <h3><span class="dot pink"></span>八個常見的心情</h3>
+  <p>人的心情，會從動作表現出來。先認識這八個心情和常見的動作：</p>
+  <div class="moods">
+    <div class="mood"><div class="face">😄</div><b>開心</b><small>跳起來、轉圈、拍手、笑個不停</small></div>
+    <div class="mood"><div class="face">😢</div><b>傷心</b><small>哭、低着頭、眼睛紅紅</small></div>
+    <div class="mood"><div class="face">😠</div><b>生氣</b><small>用力關門、跺腳、大聲說話</small></div>
+    <div class="mood"><div class="face">😨</div><b>害怕</b><small>發抖、躲起來、抓緊別人</small></div>
+    <div class="mood"><div class="face">😰</div><b>緊張</b><small>手心冒汗、走來走去、說話結結巴巴</small></div>
+    <div class="mood"><div class="face">😞</div><b>失望</b><small>嘆氣、把東西放回去、慢慢走開</small></div>
+    <div class="mood"><div class="face">😲</div><b>驚訝</b><small>張大嘴巴、瞪大眼睛、愣住了</small></div>
+    <div class="mood"><div class="face">😳</div><b>害羞</b><small>臉紅、躲在別人身後、小聲說話</small></div>
+  </div>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・偵探小提示</b>答心情題時，用上面這些準確的詞。只寫「不開心」，說不清是傷心、生氣還是失望。</div></div>
+</div>
+<div class="card">
+  <h3><span class="dot pink"></span>例一：抱着包裹轉圈的妹妹</h3>
+  <div class="example-box pink"><div class="emoji-strip">📦 👧 🏠</div><div class="example-label">讀一讀</div><div class="example-text">妹妹收到外婆寄來的包裹，抱着它在客廳轉了好幾個圈。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「抱着」包裹、「轉了好幾個圈」</td></tr>
+    <tr><td class="c">② 想一想</td><td>甚麼時候會抱着東西轉圈？很高興的時候。</td></tr>
+    <tr><td class="c">③ 說答案</td><td>妹妹很開心。她收到包裹後，「抱着它在客廳轉了好幾個圈」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot pink"></span>例二：用被子蓋着頭的弟弟</h3>
+  <div class="example-box pink"><div class="emoji-strip">⚡ 🛏️ 👦</div><div class="example-label">讀一讀</div><div class="example-text">窗外打雷了，弟弟用被子蓋着頭，一動也不動。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「用被子蓋着頭」、「一動也不動」</td></tr>
+    <tr><td class="c">② 想一想</td><td>聽到打雷，把頭蓋起來、不敢動，是甚麼心情？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>弟弟很害怕。打雷時，他「用被子蓋着頭，一動也不動」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot pink"></span>例三：放回衣櫃的泳衣</h3>
+  <div class="example-box pink"><div class="emoji-strip">🩱 🪟 🌧️</div><div class="example-label">讀一讀</div><div class="example-text">小美拿着泳衣跑到窗邊，看見外面下着大雨，就把泳衣慢慢放回衣櫃。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「拿着泳衣跑到窗邊」、「慢慢放回衣櫃」</td></tr>
+    <tr><td class="c">② 想一想</td><td>她本來想去游泳，看見大雨就去不成了，把泳衣慢慢放回去，是甚麼心情？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>小美很失望。她看見下大雨，去不成游泳，就把泳衣「慢慢放回衣櫃」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot pink"></span>例四：「砰」的一聲</h3>
+  <div class="example-box pink"><div class="emoji-strip">📔 🚪 💥</div><div class="example-label">讀一讀</div><div class="example-text">姐姐發現日記被人偷看了，她用力合上日記本，「砰」的一聲關上房門。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「用力合上日記本」、「『砰』的一聲關上房門」</td></tr>
+    <tr><td class="c">② 想一想</td><td>日記被偷看了，又用力關門，是甚麼心情？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>姐姐很生氣。她「用力合上日記本」，還「『砰』的一聲關上房門」。</td></tr>
+  </table>
+</div>
+
+<div class="section-header" id="s5"><span class="sh-icon">2️⃣</span><span class="sh-title">練習二：他的心情怎樣？</span><span class="sh-num">CHAPTER 05</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 5 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>「聽到自己被選入籃球隊，阿明跳起來，大叫一聲：『太好了！』」阿明的心情是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 害怕</div><div>B. 生氣</div><div>C. 開心</div><div>D. 害羞</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">「跳起來」、大叫「太好了」，都是開心的表現。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「輪到小芬上台介紹自己，她的手心不停冒汗，說話結結巴巴。」小芬的心情是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 緊張</div><div>B. 開心</div><div>C. 生氣</div><div>D. 驚訝</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">「手心不停冒汗」、「說話結結巴巴」，是緊張的表現。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「老師稱讚小晴畫得好，小晴紅着臉，躲到好朋友身後。」小晴的心情是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 失望</div><div>B. 害怕</div><div>C. 生氣</div><div>D. 害羞</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">被稱讚後「紅着臉」、「躲到好朋友身後」，是害羞的表現。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「打開房門，弟弟看見一屋子的氣球和禮物，張大了嘴巴，愣在門口。」弟弟的心情是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 傷心</div><div>B. 驚訝</div><div>C. 緊張</div><div>D. 生氣</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">看見意想不到的東西，「張大了嘴巴，愣在門口」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「表哥說好來陪我拼模型，到了下午卻打電話說不來了。我嘆了一口氣，把模型盒放回櫃裏。」「我」的心情是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 失望</div><div>B. 驚訝</div><div>C. 害羞</div><div>D. 害怕</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">表哥不來了，「我」「嘆了一口氣」，把模型盒放回去。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「小狗不見了，妹妹坐在門口，眼睛紅紅的，一直望着街口。」妹妹的心情怎樣？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）傷心（或擔心、難過）。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「看見有人把垃圾丟在地上，爺爺皺起眉頭，大聲說：『怎可以這樣做？』」爺爺的心情怎樣？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）生氣。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「走過黑漆漆的後巷時，表妹緊緊抓住我的手，腳步越走越快。」表妹的心情怎樣？試寫出一個線索。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）害怕（1分）。任寫一個線索：「緊緊抓住我的手」；「腳步越走越快」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「派成績表那天，阿強在家門口走來走去，手裏的成績表捏得皺皺的，遲遲不敢按門鈴。」阿強的心情怎樣？試寫出一個線索。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）緊張（或擔心、害怕）（1分）。任寫一個線索：「在家門口走來走去」；成績表「捏得皺皺的」；「遲遲不敢按門鈴」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「我把畫好的母親節卡送給媽媽。媽媽看了很久，然後把我緊緊抱住，又把卡貼在冰箱門上。」媽媽的心情怎樣？試寫出兩個線索。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）媽媽很開心、很感動（1分）。任寫兩個線索，每個1分：「看了很久」；「把我緊緊抱住」；「把卡貼在冰箱門上」。</div></div>
+</div>
+<div class="section-header" id="s6"><span class="sh-icon">🧩</span><span class="sh-title">第三章：四種描寫</span><span class="sh-num">CHAPTER 06</span></div>
+<div class="card">
+  <h3><span class="dot purple"></span>動作、神態、語言、外貌</h3>
+  <p>作者寫人物，常用四種寫法：</p>
+  <table>
+    <tr><th>描寫</th><th>寫甚麼</th><th>例子</th></tr>
+    <tr><td class="c">動作</td><td>手、腳、身體做了甚麼</td><td>他拍拍我的肩膀。</td></tr>
+    <tr><td class="c">神態</td><td>臉上的表情、眼神</td><td>她皺起眉頭。</td></tr>
+    <tr><td class="c">語言</td><td>人物說的話</td><td>「我們一起去吧。」</td></tr>
+    <tr><td class="c">外貌</td><td>樣子、身材、衣服</td><td>他個子高高的，戴着眼鏡。</td></tr>
+  </table>
+  <svg class="figure-svg" viewBox="0 0 440 230" width="440" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, sans-serif" font-size="14">
+    <circle cx="220" cy="58" r="32" fill="#FBE3C8" stroke="#555" stroke-width="2"/>
+    <circle cx="208" cy="54" r="7" fill="none" stroke="#333" stroke-width="2"/><circle cx="232" cy="54" r="7" fill="none" stroke="#333" stroke-width="2"/><line x1="215" y1="54" x2="225" y2="54" stroke="#333" stroke-width="2"/>
+    <circle cx="208" cy="54" r="2.5" fill="#333"/><circle cx="232" cy="54" r="2.5" fill="#333"/>
+    <path d="M208 72 Q220 80 232 72" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <rect x="196" y="93" width="48" height="70" rx="12" fill="#C8D5D8" stroke="#555" stroke-width="2"/>
+    <path d="M196 103 L166 138 M244 103 L274 138" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+    <path d="M210 163 L202 210 M230 163 L238 210" stroke="#555" stroke-width="6" stroke-linecap="round"/>
+    <rect x="300" y="20" width="126" height="30" rx="8" fill="#fdf4e0" stroke="#b97f08"/><text x="363" y="41" text-anchor="middle" fill="#7a5400">臉上表情＝神態</text>
+    <line x1="240" y1="48" x2="300" y2="35" stroke="#b97f08"/>
+    <rect x="300" y="64" width="126" height="30" rx="8" fill="#fbeaea" stroke="#c0392b"/><text x="363" y="85" text-anchor="middle" fill="#8e2a20">嘴巴說話＝語言</text>
+    <line x1="233" y1="74" x2="300" y2="79" stroke="#c0392b"/>
+    <rect x="10" y="40" width="130" height="30" rx="8" fill="#eef3f4" stroke="#4F6072"/><text x="75" y="61" text-anchor="middle" fill="#2c3a46">樣子、衣服＝外貌</text>
+    <line x1="140" y1="55" x2="200" y2="54" stroke="#4F6072"/><line x1="140" y1="55" x2="196" y2="128" stroke="#4F6072"/>
+    <rect x="10" y="160" width="130" height="30" rx="8" fill="#e6f4ec" stroke="#2e8b57"/><text x="75" y="181" text-anchor="middle" fill="#1f6b41">手腳身體＝動作</text>
+    <line x1="140" y1="175" x2="166" y2="138" stroke="#2e8b57"/><line x1="140" y1="175" x2="202" y2="208" stroke="#2e8b57"/>
+  </svg>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・神態還是外貌？</b>「她有一雙大眼睛」，天天都是這樣，是外貌。「她瞪大了眼睛」，是那一刻的表情，是神態。</div></div>
+</div>
+<div class="card">
+  <h3><span class="dot purple"></span>例一：一句話裏有三種描寫</h3>
+  <div class="example-box"><div class="emoji-strip">👴 🍲 👃</div><div class="example-label">讀一讀</div><div class="example-text">「好香啊！」爺爺瞇起眼睛，深深吸了一口氣。</div></div>
+  <table>
+    <tr><th>句子</th><th>描寫</th><th>看出甚麼</th></tr>
+    <tr><td>「好香啊！」</td><td class="c">語言</td><td>爺爺覺得很香</td></tr>
+    <tr><td>瞇起眼睛</td><td class="c">神態</td><td>他很享受</td></tr>
+    <tr><td>深深吸了一口氣</td><td class="c">動作</td><td>他想多聞一下香味</td></tr>
+  </table>
+  <p><b>結論：</b>三種描寫一起看，可知爺爺很喜歡這股香味，十分享受。</p>
+</div>
+<div class="card">
+  <h3><span class="dot purple"></span>例二：外貌描寫</h3>
+  <div class="example-box"><div class="emoji-strip">🧑‍🏫 ☀️ 👟</div><div class="example-label">讀一讀</div><div class="example-text">新來的體育老師個子高高的，皮膚曬得黑黑的，穿着一套藍色運動服。</div></div>
+  <table>
+    <tr><td class="c">寫了甚麼</td><td>個子、皮膚、衣服</td></tr>
+    <tr><td class="c">是甚麼描寫</td><td>外貌描寫</td></tr>
+    <tr><td class="c">看出甚麼</td><td>皮膚「曬得黑黑的」，看來他常常在戶外運動。</td></tr>
+  </table>
+</div>
+
+<div class="section-header" id="s7"><span class="sh-icon">3️⃣</span><span class="sh-title">練習三：四種描寫</span><span class="sh-num">CHAPTER 07</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 5 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>「妹妹紮着兩條小辮子，穿着一條黃色的裙子。」這句是甚麼描寫？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 動作描寫</div><div>B. 語言描寫</div><div>C. 神態描寫</div><div>D. 外貌描寫</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">寫的是髮型和衣服。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「哥哥把書包往沙發上一丟。」這句是甚麼描寫？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 動作描寫</div><div>B. 外貌描寫</div><div>C. 語言描寫</div><div>D. 神態描寫</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">「往沙發上一丟」是身體做的事。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>下面哪一句是神態描寫？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 他穿着一雙紅色的鞋。</div><div>B. 他笑得眼睛彎彎的。</div><div>C. 他說：「再見。」</div><div>D. 他拿起了掃把。</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">「笑得眼睛彎彎的」是臉上的表情。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「小英說：『謝謝你幫我。』」小英說的話是甚麼描寫？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 外貌描寫</div><div>B. 動作描寫</div><div>C. 語言描寫</div><div>D. 神態描寫</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">寫的是人物說的話。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「她有一頭長長的頭髮。」和「她咬着嘴唇。」分別是甚麼描寫？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 神態、外貌</div><div>B. 外貌、神態</div><div>C. 動作、語言</div><div>D. 語言、動作</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">長頭髮天天如此，是外貌；咬着嘴唇是當時的表情，是神態。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「『我來幫你。』阿文一邊說，一邊接過婆婆手上的袋子。」試寫出句中的語言描寫。<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）「我來幫你。」</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>根據第 6 題的句子，試寫出其中的動作描寫。<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）接過婆婆手上的袋子。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「弟弟噘着嘴，把頭扭到一邊。」試分別指出句中的神態描寫和動作描寫。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）神態描寫：噘着嘴（1分）；動作描寫：把頭扭到一邊（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「『我贏了！』表弟高舉獎盃，笑得合不攏嘴。」試分別指出句中的語言描寫、動作描寫和神態描寫。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）語言描寫：「我贏了！」（1分）；動作描寫：高舉獎盃（1分）；神態描寫：笑得合不攏嘴（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「清潔姨姨頭髮花白，背有點彎。她每天一早就拿着掃把，把操場掃得乾乾淨淨。」<br>（a）試寫出一句外貌描寫。（1分）<br>（b）從她的動作，可以看出她做事怎樣？（1分）<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）（a）「頭髮花白，背有點彎」（1分）。（b）她做事很認真、很勤奮（1分）。</div></div>
+</div>
+<div class="section-header" id="s8"><span class="sh-icon">🧑</span><span class="sh-title">第四章：他是個怎樣的人？</span><span class="sh-num">CHAPTER 08</span></div>
+<div class="card">
+  <h3><span class="dot green"></span>心情和性格不一樣</h3>
+  <p><b>心情</b>是一時的感覺，過一會兒就會變。<b>性格</b>是一個人常常表現出來的樣子，不容易改變。</p>
+  <div class="vs">
+    <div class="side" style="background:var(--pink-bg)"><div class="ic">💭</div><b>心情</b>這一刻的感覺<br><small>開心、生氣、害怕……</small></div>
+    <div class="mid">和</div>
+    <div class="side" style="background:var(--green-bg)"><div class="ic">🧑</div><b>性格</b>一個人是怎樣的人<br><small>細心、勇敢、樂於助人……</small></div>
+  </div>
+  <p>常見的性格詞：</p>
+  <div class="moods">
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🔍</div><b style="color:var(--green)">細心</b><small>做事小心，會檢查</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🙈</div><b style="color:var(--green)">粗心</b><small>常常忘記、做錯</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🦁</div><b style="color:var(--green)">勇敢</b><small>害怕也敢去做</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🤝</div><b style="color:var(--green)">樂於助人</b><small>看見別人有困難就幫忙</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🙇</div><b style="color:var(--green)">有禮貌</b><small>會打招呼、說謝謝</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">💪</div><b style="color:var(--green)">勤奮</b><small>做事認真，不偷懶</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">🗣️</div><b style="color:var(--green)">誠實</b><small>說真話，做錯了會承認</small></div>
+    <div class="mood" style="background:var(--green-bg)"><div class="face">📋</div><b style="color:var(--green)">有責任感</b><small>自己應該做的事，一定做好</small></div>
+  </div>
+</div>
+<div class="card">
+  <h3><span class="dot green"></span>答案＋引證</h3>
+  <p>答「他是個怎樣的人」，要寫兩樣東西。從文中找到的線索，抄出來並加上引號「」，就叫<b>引證</b>。</p>
+  <div class="formula"><b>答案</b>（他是個……的人）＋ <b>引證</b>（從文中哪裏看出來，用引號「」抄出來）</div>
+</div>
+<div class="card">
+  <h3><span class="dot green"></span>例一：檢查了三次的表姐</h3>
+  <div class="example-box green"><div class="emoji-strip">🚪 🔑 👩</div><div class="example-label">讀一讀</div><div class="example-text">出門前，表姐關掉所有電燈，又檢查了三次大門有沒有鎖好。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「關掉所有電燈」、「檢查了三次大門有沒有鎖好」</td></tr>
+    <tr><td class="c">② 想一想</td><td>甚麼人出門前會做這麼多檢查？做事小心的人。</td></tr>
+    <tr><td class="c">③ 說答案</td><td>表姐是個細心的人。出門前，她「檢查了三次大門有沒有鎖好」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot green"></span>例二：蹲下來的阿文</h3>
+  <div class="example-box green"><div class="emoji-strip">🖍️ 🏫 🧒</div><div class="example-label">讀一讀</div><div class="example-text">同學的顏色筆掉滿一地，阿文馬上蹲下來，一支一支幫他拾起來。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>「馬上蹲下來」、「一支一支幫他拾起來」</td></tr>
+    <tr><td class="c">② 想一想</td><td>那些筆是同學的，阿文卻馬上幫忙，這是甚麼性格？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>阿文是個樂於助人的人。同學的顏色筆掉了，他「馬上蹲下來，一支一支幫他拾起來」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot green"></span>例三：「我來！」</h3>
+  <div class="example-box green"><div class="emoji-strip">🐱 🧱 🐕</div><div class="example-label">讀一讀</div><div class="example-text">小貓困在矮牆上，叫個不停。大家都怕牆邊的大狗，阿強卻說：「我來！」他慢慢走過去，把小貓抱了下來。</div></div>
+  <table>
+    <tr><td class="c">① 圈動作</td><td>大家都怕，阿強說「我來！」，「慢慢走過去」，「把小貓抱了下來」</td></tr>
+    <tr><td class="c">② 想一想</td><td>大家都怕，他還敢去，這是甚麼性格？</td></tr>
+    <tr><td class="c">③ 說答案</td><td>阿強是個勇敢的人。大家都怕大狗，他卻說「我來！」，走過去「把小貓抱了下來」。</td></tr>
+  </table>
+  <div class="compare-grid">
+    <div class="compare-card bad"><b>✗ 只有答案</b><br>阿強很勇敢。<br><small>（沒有寫從哪裏看出來。）</small></div>
+    <div class="compare-card good"><b>✓ 答案＋引證</b><br>阿強很勇敢。大家都怕大狗，他卻說「我來！」，走過去「把小貓抱了下來」。</div>
+  </div>
+</div>
+
+<div class="section-header" id="s9"><span class="sh-icon">4️⃣</span><span class="sh-title">練習四：他是個怎樣的人？</span><span class="sh-num">CHAPTER 09</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 4 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>「小志每天放學都先做完功課，才看電視。」小志是個怎樣的人？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 粗心</div><div>B. 勤奮</div><div>C. 勇敢</div><div>D. 害羞</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">他「每天」都先做完功課，才看電視，做事認真，不偷懶。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「上車時，司機叔叔向小玲點頭，小玲也笑着說：『早安，叔叔。』」小玲是個怎樣的人？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 懶惰</div><div>B. 粗心</div><div>C. 膽小</div><div>D. 有禮貌</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">她「笑着」跟司機叔叔打招呼。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「家明又忘了帶功課，這已經是這星期第三次了。」家明是個怎樣的人？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 粗心</div><div>B. 勤奮</div><div>C. 勇敢</div><div>D. 細心</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">一星期忘了三次，常常忘記。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>以下哪一個是「性格」，不是「心情」？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 開心</div><div>B. 生氣</div><div>C. 誠實</div><div>D. 害怕</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">開心、生氣、害怕都是一時的心情。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「下大雨了，小芳把自己的雨傘借給沒帶傘的同學，自己和媽媽共用一把。」小芳是個怎樣的人？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）樂於助人（或願意分享、關心別人）。</div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「放學後，課室只剩下阿傑一個。他把桌椅排好，又把地上的紙屑拾起來，才離開。」阿傑是個怎樣的人？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）有責任感（或勤奮、愛清潔）。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「爺爺的眼鏡不見了，小東把客廳、睡房都找了一遍，最後在沙發縫裏找到了。」小東是個怎樣的人？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）小東是個細心（或有耐性、關心爺爺）的人（1分）。引證：把客廳、睡房「都找了一遍」，最後在「沙發縫裏」找到（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「小美打破了同學的水杯。她沒有偷偷走開，馬上對同學說：『對不起，是我打破的。』」小美是個怎樣的人？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）小美是個誠實的人（1分）。任寫一個引證：她「沒有偷偷走開」；她說「對不起，是我打破的」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「表弟怕水。游泳課上，他抓着池邊，深深吸了一口氣，終於把頭埋進了水裏。」表弟是個怎樣的人？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）表弟很勇敢（1分）。任寫兩個引證，每個1分：他「怕水」，卻「深深吸了一口氣」；他「終於把頭埋進了水裏」。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「婆婆每天清早到公園做早操。她看見地上有膠瓶，總會拾起來，放進回收箱。」婆婆是個怎樣的人？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）婆婆愛護環境（或有公德心）（1分）。引證，每個1分：她看見膠瓶「總會拾起來」；她把膠瓶「放進回收箱」。</div></div>
+</div>
+<div class="section-header" id="s10"><span class="sh-icon">🔍</span><span class="sh-title">第五章：留意「還」和「又」</span><span class="sh-num">CHAPTER 10</span></div>
+<div class="card">
+  <h3><span class="dot amber"></span>兩個要圈出來的字</h3>
+  <p>「還」和「又」這兩個字很小，讀的時候很容易看漏，但它們會告訴我們人物的心情。</p>
+  <div class="mags">
+    <div class="mag"><div class="lens">還</div><small>時間過了很久、別人叫了很多次，他仍在做（或仍沒有做）</small></div>
+    <div class="mag"><div class="lens">又</div><small>同一件事做了不止一次</small></div>
+  </div>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・偵探守則</b>看到「還」和「又」，先圈出來，再問自己：他為甚麼一直做？為甚麼再做一次？</div></div>
+</div>
+<div class="card">
+  <h3><span class="dot amber"></span>例一：十點了，還在拼積木</h3>
+  <div class="example-box amber"><div class="emoji-strip">🕙 🧱 👦</div><div class="example-label">讀一讀</div><div class="example-text">已經晚上十點了，弟弟還坐在地上拼積木，一點也不想去睡。</div></div>
+  <table>
+    <tr><td class="c">圈小字</td><td>「還」坐在地上拼積木</td></tr>
+    <tr><td class="c">想一想</td><td>已經很晚了，他仍然在拼，說明他很喜歡拼積木，拼得很投入。</td></tr>
+    <tr><td class="c">答案</td><td>弟弟很喜歡拼積木。已經十點了，他「還」在拼，「一點也不想去睡」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot amber"></span>例二：又看了看手錶</h3>
+  <div class="example-box amber"><div class="emoji-strip">⌚ 🚏 👧</div><div class="example-label">讀一讀</div><div class="example-text">巴士還沒有來，小玲又看了看手錶。</div></div>
+  <table>
+    <tr><td class="c">圈小字</td><td>「還」沒有來、「又」看了看手錶</td></tr>
+    <tr><td class="c">想一想</td><td>「又」說明她已經看了不止一次。她一直看時間，可能是怕遲到。</td></tr>
+    <tr><td class="c">答案</td><td>小玲很焦急。巴士「還」沒有來，她「又」看了看手錶。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot amber"></span>例三：又擦了一遍的獎盃</h3>
+  <div class="example-box amber"><div class="emoji-strip">🏆 🧽 ✨</div><div class="example-label">讀一讀</div><div class="example-text">哥哥把剛拿回來的獎盃放在書桌上，又用布擦了一遍。</div></div>
+  <table>
+    <tr><td class="c">圈小字</td><td>「又」用布擦了一遍</td></tr>
+    <tr><td class="c">想一想</td><td>獎盃剛拿回來，不會很髒，他還要再擦一遍，說明他很珍惜這個獎盃。</td></tr>
+    <tr><td class="c">答案</td><td>哥哥很珍惜這個獎盃，也很開心。他「又用布擦了一遍」。</td></tr>
+  </table>
+</div>
+
+<div class="section-header" id="s11"><span class="sh-icon">5️⃣</span><span class="sh-title">練習五：留意「還」和「又」</span><span class="sh-num">CHAPTER 11</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 4 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>「媽媽叫了三次，弟弟還沒有起牀。」「還」說明了甚麼？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 弟弟仍未起牀</div><div>B. 媽媽沒有叫他</div><div>C. 弟弟很早起牀</div><div>D. 弟弟在牀上看書</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">叫了三次，弟弟仍然沒有起牀。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「姐姐又把新鞋子拿出來看了看。」「又」說明：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 她不喜歡新鞋子</div><div>B. 她第一次看鞋子</div><div>C. 她看了不止一次</div><div>D. 她要把鞋子丟掉</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">「又」表示同一件事做了不止一次。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「小明又跑到門口張望，爸爸還沒有回來。」小明的心情最可能是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 害羞</div><div>B. 焦急</div><div>C. 驚訝</div><div>D. 生氣</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">「又」跑到門口，說明他等了很久，很想爸爸快點回來。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「天都黑了，爺爺還在田裏工作。」從「還」可以看出爺爺：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 很懶惰</div><div>B. 很粗心</div><div>C. 很害怕</div><div>D. 很勤奮</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">天黑了「還」在工作，可見他做事很勤奮。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「比賽完了，大家都走了，阿樂還坐在跑道邊，看着終點線。」試寫出句中的小字，並說出阿樂的心情。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）小字：「還」（1分）。阿樂可能很失望或很難過，比賽完了仍不肯離開（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「妹妹又把外婆送的洋娃娃抱在懷裏。」從「又」可以看出妹妹怎樣對待洋娃娃？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）妹妹很喜歡、很珍惜這個洋娃娃，常常抱着它。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「老師已經講解了兩次，志強還是不明白。他又舉起了手。」志強是個怎樣的學生？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）志強是個認真、不怕發問的學生（1分）。引證：他還是不明白，就「又舉起了手」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「已經半夜了，媽媽還坐在弟弟牀邊，又摸了摸他的額頭。」<br>（a）試寫出句中的兩個小字。（1分）<br>（b）媽媽為甚麼這樣做？（1分）<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）（a）「還」、「又」（1分）。（b）弟弟可能生病了，媽媽很擔心，所以一直守在牀邊，摸摸他的額頭看他有沒有發燒（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「我已經向小美道歉了。她還是不理我，又把頭轉到一邊。」小美的心情怎樣？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）小美仍然很生氣（1分）。引證，每個1分：「我」道歉了，她「還是不理我」；她「又把頭轉到一邊」。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「搬家那天，東西都搬上車了。表哥還站在舊屋門口，又回頭看了一眼。」表哥的心情怎樣？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）表哥捨不得舊屋（1分）。引證，每個1分：東西都搬上車了，他「還站在舊屋門口」；他「又回頭看了一眼」。</div></div>
+</div>
+<div class="section-header" id="s12"><span class="sh-icon">🔮</span><span class="sh-title">第六章：猜一猜，接着會怎樣？</span><span class="sh-num">CHAPTER 12</span></div>
+<div class="card">
+  <h3><span class="dot blue"></span>猜也要有根據</h3>
+  <p>有些題目會問：「接着會發生甚麼事？」文章沒有寫出來，我們要根據人物的動作和當時的情況來猜。</p>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・偵探守則</b>猜的時候，要說出根據：你是從文中哪一句猜出來的？</div></div>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>例一：咬着牽繩的小狗</h3>
+  <div class="comic">
+    <div class="panel"><div class="ic">🐕🦮</div><small>小狗咬着牽繩</small></div>
+    <div class="panel"><div class="ic">👴🪑</div><small>跑到爺爺面前，搖着尾巴</small></div>
+    <div class="panel q"><div class="ic">？</div><small>接着會怎樣？</small></div>
+  </div>
+  <div class="example-box"><div class="example-label">讀一讀</div><div class="example-text">小狗咬着牽繩，跑到爺爺面前，不停地搖尾巴。</div></div>
+  <table>
+    <tr><td class="c">線索</td><td>「咬着牽繩」、「跑到爺爺面前」、「不停地搖尾巴」</td></tr>
+    <tr><td class="c">想一想</td><td>小狗把牽繩帶來給爺爺，是想做甚麼？</td></tr>
+    <tr><td class="c">猜一猜</td><td>小狗想出去散步。爺爺很可能會替牠扣上牽繩，帶牠出門。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>例二：搖搖晃晃的椅子</h3>
+  <div class="comic">
+    <div class="panel"><div class="ic">👦🪑</div><small>弟弟站在椅子上</small></div>
+    <div class="panel"><div class="ic">🍪🗄️</div><small>伸手去拿櫃頂的餅乾罐，椅子搖搖晃晃</small></div>
+    <div class="panel q"><div class="ic">？</div><small>接着會怎樣？</small></div>
+  </div>
+  <div class="example-box"><div class="example-label">讀一讀</div><div class="example-text">弟弟站在椅子上，踮起腳，伸手去拿櫃頂的餅乾罐。椅子搖搖晃晃的。</div></div>
+  <table>
+    <tr><td class="c">線索</td><td>「踮起腳」、椅子「搖搖晃晃的」</td></tr>
+    <tr><td class="c">想一想</td><td>站在搖晃的椅子上踮腳，會有甚麼危險？</td></tr>
+    <tr><td class="c">猜一猜</td><td>弟弟可能會從椅子上跌下來。</td></tr>
+  </table>
+  <div class="compare-grid">
+    <div class="compare-card bad"><b>✗ 沒有根據</b><br>弟弟會去公園玩。<br><small>（文中完全沒有提到公園。）</small></div>
+    <div class="compare-card good"><b>✓ 有根據</b><br>弟弟可能會跌倒，因為他「踮起腳」，椅子又「搖搖晃晃的」。</div>
+  </div>
+</div>
+
+<div class="section-header" id="s13"><span class="sh-icon">6️⃣</span><span class="sh-title">練習六：猜一猜，接着會怎樣？</span><span class="sh-num">CHAPTER 13</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 4 題為選擇題，其後為短答題。開放題言之成理即可，但必須有文中的根據。</p>
+<div class="qbox"><span class="qn">1.</span>「天空烏雲密布，遠處傳來雷聲。爸爸看了看天空，拿起了雨傘。」接着最可能：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 天氣變得很熱</div><div>B. 爸爸去游泳</div><div>C. 太陽出來了</div><div>D. 快要下雨了</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">「烏雲密布」、「雷聲」，爸爸又「拿起了雨傘」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>「妹妹揉揉眼睛，打了一個大呵欠，抱着小熊走向睡房。」接着妹妹最可能：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 去做功課</div><div>B. 上牀睡覺</div><div>C. 出門上學</div><div>D. 去吃早餐</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">「揉揉眼睛」、「打了一個大呵欠」，是想睡覺了。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「小強一邊跑一邊回頭看，沒留意前面有一個大水窪。」接着最可能：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 小強停下來喝水</div><div>B. 小強撿到了錢</div><div>C. 小強踩進水窪裏</div><div>D. 小強贏了比賽</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">他「一邊跑一邊回頭看」，「沒留意」前面的水窪。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「媽媽把麪粉、雞蛋和牛油放在桌上，又打開了焗爐。」媽媽接着最可能：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 焗蛋糕</div><div>B. 去洗衣服</div><div>C. 去買菜</div><div>D. 看電視</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">麪粉、雞蛋、牛油是焗蛋糕的材料，又「打開了焗爐」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「小息鐘聲響了，同學們拿着皮球，一個接一個跑出課室。」同學們接着會去做甚麼？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）去操場玩皮球（或去小息玩耍）。</div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「弟弟把最後一顆葡萄放進口裏，然後看了看空空的碗，又看了看媽媽。」弟弟接着最可能會說甚麼？<span class="mark">（1分）</span>
+  <div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）（示例）「媽媽，還有葡萄嗎？」或「我還想吃。」（言之成理即可）</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「哥哥把球踢得太高，球飛過圍欄，落在鄰居的花園裏。」接着哥哥最可能怎樣做？試說出根據。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）哥哥可能會去按鄰居的門鈴，請鄰居讓他取回球（1分）。根據：球「落在鄰居的花園裏」，他要取回就要問鄰居（1分）。（言之成理即可）</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>「小芳發現錢包不見了。她把書包裏的東西全倒出來，翻了一遍又一遍。」小芳接着最可能會怎樣做？試說出根據。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）小芳可能會告訴老師或家人，請他們幫忙找（1分）。根據：她把書包的東西「全倒出來」，「翻了一遍又一遍」也找不到，只好向別人求助（1分）。（言之成理即可）</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「阿明很喜歡畫畫，一有空就拿出畫簿。今天老師說，學校要舉辦繪畫比賽。」你猜阿明會怎樣做？試寫出一個根據。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）阿明很可能會報名參加繪畫比賽（1分）。根據：他「很喜歡畫畫」，「一有空就拿出畫簿」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「婆婆提着兩大袋菜，慢慢走上樓梯，每走幾級就停下來喘氣。小東剛好從樓上走下來。」<br>（a）婆婆遇到甚麼困難？（1分）<br>（b）如果小東是個樂於助人的人，他接着會怎樣做？（2分）<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）（a）菜很重，婆婆提着上樓很吃力（1分）。（b）（示例）小東會主動幫婆婆提菜（1分），陪她慢慢走上樓梯（1分）。（言之成理即可）</div></div>
+</div>
+<div class="section-header" id="s14"><span class="sh-icon">✍️</span><span class="sh-title">第七章：寫出完整的答案</span><span class="sh-num">CHAPTER 14</span></div>
+<div class="card">
+  <h3><span class="dot amber"></span>由 1 分寫到 2 分</h3>
+  <p>題目：「窗外打雷了，弟弟用被子蓋着頭，一動也不動。」弟弟的心情怎樣？試寫出一個引證。（2分）</p>
+  <div class="ladder">
+    <div class="rung" style="background:#c98a0b;height:70px"><b>1 分</b>只有答案</div>
+    <div class="rung" style="background:#2e8b57;height:110px"><b>2 分</b>答案＋引證</div>
+  </div>
+  <table>
+    <tr><th>得分</th><th>答案</th></tr>
+    <tr><td class="c">1 分</td><td>弟弟很害怕。</td></tr>
+    <tr><td class="c">2 分</td><td>弟弟很害怕。他「用被子蓋着頭，一動也不動」。</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot amber"></span>寫引證的三個規則</h3>
+  <div class="stepcards">
+    <div class="stepcard"><div class="ic">「」</div><b>加引號</b>從文中抄出的字句，要加上引號「」</div>
+    <div class="stepcard"><div class="ic">🔤</div><b>不抄錯</b>一個字也不改，抄完再對一次</div>
+    <div class="stepcard"><div class="ic">🎯</div><b>抄重點</b>只抄能證明答案的部分，不用抄整段</div>
+  </div>
+  <table>
+    <tr><th>常見錯誤</th><th>例子</th><th>改正</th></tr>
+    <tr><td class="c">只寫答案</td><td>弟弟很害怕。</td><td>補上引證：他「用被子蓋着頭」。</td></tr>
+    <tr><td class="c">心情詞不準確</td><td>弟弟不開心。</td><td>改用準確的詞：弟弟很害怕。</td></tr>
+    <tr><td class="c">沒有引號</td><td>他用被子蓋着頭。</td><td>他「用被子蓋着頭」。</td></tr>
+    <tr><td class="c">抄錯字</td><td>他「用被單蓋着頭」。</td><td>原文是「被子」，要照抄。</td></tr>
+  </table>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・偵探小提示</b>先看分數。1 分題寫答案；2 分題寫答案＋一個引證；3 分題多數要答案＋兩個引證。</div></div>
+</div>
+
+<div class="section-header" id="s15"><span class="sh-icon">7️⃣</span><span class="sh-title">練習七：寫出完整的答案</span><span class="sh-num">CHAPTER 15</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>第 1 至 3 題為選擇題，其後為短答題。</p>
+<div class="qbox"><span class="qn">1.</span>題目：「小文雙手捂着臉，肩膀一抽一抽的。」小文的心情怎樣？試寫出一個引證。（2分）<br>以下哪一個答案可以得到 2 分？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 小文很傷心，她一定是哭了。</div><div>B. 小文不開心，她在哭。</div><div>C. 小文很傷心。她「雙手捂着臉」。</div><div>D. 小文「肩膀一抽一抽的」。</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）C<br><span style="font-size:13px">C 有準確的答案，也有加上引號的引證。A 有答案，但沒有引證；B 心情詞不準確，也沒有引號；D 沒有答案。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>原文是「哥哥輕輕地關上房門」。以下哪一個引證抄得正確？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 哥哥「靜靜地關上房門」</div><div>B. 哥哥「慢慢地關上房門」</div><div>C. 哥哥「輕輕地關上大門」</div><div>D. 哥哥「輕輕地關上房門」</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">引證要和原文一字不差。A 把「輕輕」抄成「靜靜」，B 抄成「慢慢」，C 把「房門」抄成「大門」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>「阿峰的風箏斷了線，飛走了。他望着天空，慢慢放下了手。」以下哪一個詞最能準確形容阿峰的心情？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 失望</div><div>B. 不開心</div><div>C. 開心</div><div>D. 害羞</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">風箏飛走了，他「慢慢放下了手」，是失望。「不開心」不夠準確。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>「表姐收到好朋友從外國寄來的明信片，讀了一遍又一遍。」表姐的心情怎樣？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）表姐很開心（或很想念好朋友）（1分）。引證：她「讀了一遍又一遍」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>「聽到隔壁傳來『砰』的一聲，貓兒馬上鑽進沙發底下。」貓兒的心情怎樣？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）貓兒很害怕（1分）。引證：牠「馬上鑽進沙發底下」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>「爸爸看完我的成績表，點點頭，摸了摸我的頭，說：『進步了。』」爸爸的心情怎樣？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）爸爸很高興、很滿意（1分）。任寫一個引證：「點點頭」；「摸了摸我的頭」；說「進步了」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>「小明把壞了的玩具車拆開，看了又看，花了一個下午，終於把它修好了。」小明是個怎樣的人？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）小明很有耐性（或不輕易放棄）（1分）。任寫一個引證：「看了又看」；「花了一個下午」；「終於把它修好了」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>以下的答案只得 1 分。試改寫成 2 分的答案。<br>題目：「弟弟一邊唱歌，一邊蹦蹦跳跳地走回家。」弟弟的心情怎樣？試寫出一個引證。<br>學生答案：弟弟很開心。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）弟弟很開心（1分）。他「一邊唱歌，一邊蹦蹦跳跳地走回家」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>「婆婆看見我淋濕了，馬上拿來毛巾替我擦頭髮，又煮了一碗熱湯給我喝。」婆婆是個怎樣的人？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）婆婆很關心「我」、很疼愛「我」（1分）。引證，每個1分：「馬上拿來毛巾替我擦頭髮」；「煮了一碗熱湯給我喝」。</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>「上台領獎時，阿玲紅着臉，低着頭，小聲地說了一句『謝謝』，就快步走回座位。」阿玲的心情怎樣？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）阿玲很害羞（1分）。任寫兩個引證，每個1分：「紅着臉」；「低着頭」；「小聲地說了一句『謝謝』」；「快步走回座位」。</div></div>
+</div>
+<div class="section-header" id="s16"><span class="sh-icon">🍱</span><span class="sh-title">示範篇章：《爸爸的飯盒》</span><span class="sh-num">CHAPTER 16</span></div>
+<div class="excerpt"><h4>爸爸的飯盒</h4>
+  <p>❶ 星期一早上，天還沒亮，爸爸就起牀了。廚房裏傳來「篤篤篤」的切菜聲。</p>
+  <p>❷ 午飯時，我打開飯盒，裏面有我最愛吃的蛋卷。每一塊蛋卷都切成了小小的愛心形狀。</p>
+  <p>❸ 我捨不得吃那些愛心，先把飯和菜吃完，最後才一塊一塊慢慢吃蛋卷。</p>
+  <p>❹ 放學回家，我把洗乾淨的飯盒交給爸爸，對他說：「明天也要蛋卷！」爸爸笑着點點頭。</p>
+  <div class="src">（潘SIR中文教室撰）</div>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>第一步：圈動作</h3>
+  <table>
+    <tr><th>段落</th><th>人物</th><th>動作</th></tr>
+    <tr><td class="c">❶</td><td>爸爸</td><td>「天還沒亮，爸爸就起牀了」、廚房傳來「切菜聲」</td></tr>
+    <tr><td class="c">❸</td><td>「我」</td><td>「捨不得吃」、「最後才一塊一塊慢慢吃」</td></tr>
+    <tr><td class="c">❹</td><td>「我」</td><td>把飯盒「洗乾淨」、說「明天也要蛋卷！」</td></tr>
+    <tr><td class="c">❹</td><td>爸爸</td><td>「笑着點點頭」</td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3><span class="dot blue"></span>第二步：逐題拆解</h3>
+  <table>
+    <tr><th>題目</th><th>示範答案</th></tr>
+    <tr><td>爸爸為甚麼很早起牀？</td><td>爸爸要替「我」準備飯盒。第一段寫「天還沒亮」，廚房就傳來「切菜聲」；第二段「我」打開的飯盒裏有蛋卷，看來是爸爸早上做的。</td></tr>
+    <tr><td>爸爸是個怎樣的人？</td><td>爸爸很疼愛「我」，也很細心。他做了「我最愛吃的蛋卷」，還把蛋卷「切成了小小的愛心形狀」。</td></tr>
+    <tr><td>「我」為甚麼最後才吃蛋卷？</td><td>「我」很喜歡這些愛心蛋卷，「捨不得吃」，所以留到最後，「一塊一塊慢慢吃」。</td></tr>
+    <tr><td>爸爸「笑着點點頭」時，心情怎樣？</td><td>爸爸很開心。「我」說「明天也要蛋卷」，可見「我」很喜歡他做的飯盒，所以他「笑着點點頭」。</td></tr>
+  </table>
+  <div class="say"><div class="mascot"></div><div class="bubble"><b class="who">小探・想一想</b>文章沒有寫「爸爸很疼我」，也沒有寫「我很喜歡爸爸做的飯盒」。我們從切成愛心的蛋卷，和「我」捨不得吃的動作，就能讀出來。</div></div>
+</div>
+
+<div class="section-header" id="s17"><span class="sh-icon">📖</span><span class="sh-title">綜合練習：《豆豆住了三天》</span><span class="sh-num">CHAPTER 17</span></div><div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<p>閱讀以下文章，回答問題。全卷共 18 分。</p>
+<div class="excerpt"><h4>豆豆住了三天</h4>
+  <p>❶ 隔壁的王太太要去旅行，請我們照顧她的小狗豆豆三天。</p>
+  <p>❷ 第一天，豆豆躲在沙發底下，不肯出來，也不肯吃東西。弟弟趴在地上，把狗餅一塊一塊推到沙發旁邊。</p>
+  <p>❸ 第二天，豆豆終於走了出來。牠咬着弟弟的襪子，跟着弟弟在屋裏走來走去。</p>
+  <p>❹ 第三天晚上，王太太回來接豆豆。豆豆搖着尾巴跟她走了。弟弟站在門口，一直望着走廊，很久都沒有關門。</p>
+  <div class="src">（潘SIR中文教室撰）</div>
+</div>
+<div class="qbox"><span class="qn">1.</span>我們為甚麼要照顧豆豆？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 豆豆生病了</div><div>B. 王太太要去旅行</div><div>C. 弟弟想養小狗</div><div>D. 豆豆走失了</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）B<br><span style="font-size:13px">第一段：王太太「要去旅行」。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">2.</span>第二段中，豆豆「躲在沙發底下，不肯出來」，牠當時的心情最可能是：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 害怕</div><div>B. 開心</div><div>C. 生氣</div><div>D. 驚訝</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">豆豆來到陌生的地方，躲起來不肯出來。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">3.</span>第三段「豆豆終於走了出來」，「終於」說明：<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 豆豆一直在外面</div><div>B. 豆豆很快就出來了</div><div>C. 豆豆不喜歡弟弟</div><div>D. 豆豆躲了很久才出來</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）D<br><span style="font-size:13px">「終於」表示等了很久，事情才發生。第一天豆豆一直躲着，第二天才走出來。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">4.</span>第四段中，弟弟「一直望着走廊」，是在望甚麼？<span class="mark">（1分）</span>
+  <div class="opts"><div>A. 豆豆離開的方向</div><div>B. 走廊的燈</div><div>C. 鄰居的大門</div><div>D. 媽媽回來了沒有</div></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（1分）A<br><span style="font-size:13px">豆豆剛跟王太太從走廊離開，弟弟捨不得牠。</span></div></div>
+</div>
+<div class="qbox"><span class="qn">5.</span>第二段中，弟弟「趴在地上，把狗餅一塊一塊推到沙發旁邊」。弟弟為甚麼這樣做？<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）豆豆躲在沙發底下，「不肯吃東西」（1分），弟弟想吸引牠出來吃東西（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">6.</span>從第二段，可以看出弟弟是個怎樣的人？試寫出一個引證。<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）弟弟很有耐性（或愛護動物、細心）（1分）。引證：他「趴在地上，把狗餅一塊一塊推到沙發旁邊」（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">7.</span>第三段中，豆豆「咬着弟弟的襪子，跟着弟弟在屋裏走來走去」。這說明豆豆和弟弟的關係有甚麼改變？<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）第一天豆豆躲着不肯出來（1分），第二天卻一直跟着弟弟，說明豆豆已經和弟弟熟悉，喜歡上了弟弟（1分）。</div></div>
+</div>
+<div class="qbox"><span class="qn">8.</span>豆豆離開時，弟弟的心情怎樣？試寫出兩個引證。<span class="mark">（3分）</span>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）弟弟捨不得豆豆（1分）。引證，每個1分：他「站在門口，一直望着走廊」；「很久都沒有關門」。</div></div>
+</div>
+<div class="qbox"><span class="qn">9.</span>第四段中，弟弟「很久都沒有關門」。如果你是「我」，你會對弟弟說甚麼？<span class="mark">（2分）</span>
+  <div class="line"></div><div class="line"></div>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（2分）（示例）「你很捨不得豆豆吧？我們可以常常去隔壁探望牠。」（1分）說話要能安慰弟弟捨不得的心情（1分）。（言之成理即可）</div></div>
+</div>
+<div class="qbox"><span class="qn">10.</span>試按時間，把豆豆在三天裏的反應填寫在下表。<span class="mark">（3分）</span>
+  <table><tr><th>時間</th><th>豆豆的反應</th></tr><tr><td class="c">第一天</td><td>（1）</td></tr><tr><td class="c">第二天</td><td>（2）</td></tr><tr><td class="c">第三天晚上</td><td>（3）</td></tr></table>
+  <div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">參考答案</span>（3分）每格1分：（1）躲在沙發底下，不肯出來，也不肯吃東西；（2）走了出來，咬着弟弟的襪子，跟着他走來走去；（3）搖着尾巴跟王太太走了。</div></div>
+</div>
+
+<footer style="margin-top:2rem; padding:1.2rem 1.5rem; background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); text-align:center;">
+  <div style="font-size:12px; color:var(--color-text-secondary); line-height:1.9;">
+    <span style="font-weight:500; color:var(--color-text-primary);">© 潘SIR中文教室</span><br>
+    版權歸潘SIR中文教室所有，未經允許，嚴禁以任何形式進行複製、印刷、轉載、轉售、營利或分享。<br>如需使用，請事先取得潘SIR中文教室的書面同意。
+  </div>
+</footer>
+</div>
+<div class="toolbar" id="toolbar">
+  <div class="tb-menu">
+    <button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button>
+    <button type="button" class="tb-btn" onclick="printVersion('student')">🖨 列印學生版（不含答案）</button>
+    <button type="button" class="tb-btn" onclick="printVersion('teacher')">🖨 列印教師版（含答案）</button>
+  </div>
+  <button type="button" class="tb-btn primary" onclick="document.getElementById('toolbar').classList.toggle('open')">⚙ 答案及列印</button>
+</div>
+<script>
+function showOne(w,show){var a=w.querySelector('.ans'),b=w.querySelector('.ans-btn');a.hidden=!show;b.textContent=show?'🙈 隱藏答案':'👁 顯示答案';b.classList.toggle('on',show);}
+function allShown(){return [].every.call(document.querySelectorAll('.ans-wrap .ans'),function(a){return !a.hidden;});}
+function syncAll(){var s=allShown();document.querySelectorAll('.ans-all').forEach(function(b){b.textContent=s?'🙈 全部隱藏答案':'👁 全部顯示答案';});}
+function toggleAns(btn){var w=btn.parentNode;showOne(w,w.querySelector('.ans').hidden);syncAll();}
+function setAll(show){document.querySelectorAll('.ans-wrap').forEach(function(w){showOne(w,show);});syncAll();}
+function printVersion(v){document.body.classList.remove('print-student','print-teacher');document.body.classList.add('print-'+v);var done=function(){document.body.classList.remove('print-student','print-teacher');window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);window.print();}
+</script>
+</body></html>
