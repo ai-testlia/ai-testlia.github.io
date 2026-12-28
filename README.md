@@ -20,7 +20,6 @@ ai-testlia.github.io/
 ├── ho_dyun/             # 學生個人學習筆記目錄 (ho_dyun)
 ├── hok_wai/             # 學生個人學習筆記目錄 (hok_wai)
 ├── zeon_lok/            # 學生個人學習筆記目錄 (zeon_lok)
-├── zeng_han/            # 學生個人學習筆記目錄 (zeng_han)
 ├── DSE_HTML_Notes/      # 中六・文憑試十二篇範文精讀系列目錄與筆記
 │   ├── DSE_出師表_精讀筆記.html
 │   ├── ...
@@ -45,7 +44,6 @@ ai-testlia.github.io/
 | `ho_dyun` | 個人學習筆記 | ❌ | 語文基礎與成語、說話與寫作技巧 |
 | `hok_wai` | DSE中文科學習筆記 | ✅ | 中文科應試與寫作、中國歷史 |
 | `zeon_lok` | DSE中文科學習筆記 | ✅ | DSE 考試策略、寫作技巧、語文基礎與修辭 |
-| `zeng_han` | DSE中文科學習筆記 | ✅ | DSE 考試策略、寫作進階技巧、語文基礎與修辭 |
 
 *註：**DSE 標記狀態** 為 `✅` 的學生，其門戶最上方會自動顯示 **🔥 DSE 12篇範文精讀筆記** 的專屬連結區塊。*
 
