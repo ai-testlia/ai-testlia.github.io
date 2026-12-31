@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="pansir-category" content="語文基礎">
+<meta name="pansir-type" content="練習">
+<title>上學期成語填充練習（中一）｜成語默書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-text-primary:#1a1a1a;--color-text-secondary:#555;
+  --color-background-primary:#fff;--color-background-secondary:#f5f5f3;
+  --color-border-tertiary:rgba(0,0,0,0.1);
+  --border-radius-md:8px;--border-radius-lg:12px;
+  --hero-bg:#b5451b;--accent:#b5451b;--accent-bg:#fbeee8;
+  --green:#2f7d4f;--green-bg:#e9f5ee;
+}
+@media (prefers-color-scheme:dark){
+  :root{--color-text-primary:#f0f0ec;--color-text-secondary:#b9b9b3;
+  --color-background-primary:#1c1c1a;--color-background-secondary:#262622;
+  --color-border-tertiary:rgba(255,255,255,0.12);
+  --accent:#e0794f;--accent-bg:#3a2419;--green:#6cc18f;--green-bg:#1f3227;}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans TC',sans-serif;background:var(--color-background-secondary);color:var(--color-text-primary);line-height:1.8}
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+.hero{background:var(--hero-bg);border-radius:var(--border-radius-lg);padding:40px 32px;text-align:center;margin-bottom:24px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hero-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:2px;padding:5px 16px;border:1.4px solid rgba(255,255,255,0.45);color:rgba(255,255,255,0.85);border-radius:999px;margin-bottom:14px}
+.hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:30px;color:#fff;margin:6px 0 8px;letter-spacing:1px}
+.hero .sub{color:rgba(255,255,255,0.8);font-size:14px;margin-bottom:4px}
+.hero p{color:rgba(255,255,255,0.65);font-size:14px;margin:0;font-weight:500}
+.section-header{display:flex;align-items:center;gap:10px;margin:36px 0 16px;padding-bottom:10px;border-bottom:2.5px solid var(--accent)}
+.section-header.first{margin-top:8px}
+.section-header h2{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;margin:0}
+.section-header .ch{margin-left:auto;font-size:11.5px;letter-spacing:1.5px;color:var(--color-text-secondary)}
+.card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px 24px;margin-bottom:20px}
+.instr{font-size:14.5px;font-weight:500;margin:0 0 14px;padding:8px 14px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:var(--border-radius-md)}
+.q{display:flex;gap:8px;padding:11px 0;border-top:1px dashed var(--color-border-tertiary);font-size:15px;line-height:2.2}
+.q:first-of-type{border-top:none}
+.qn{font-weight:700;color:var(--accent);min-width:2em;text-align:right;flex-shrink:0}
+.blank{display:inline-block;min-width:7.5em;border-bottom:1.5px solid var(--color-text-primary);margin:0 4px;height:1.3em;vertical-align:-2px}
+.ans-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green-bg);border-radius:var(--border-radius-md);padding:8px 14px;margin:0 0 14px;font-size:13px;color:var(--color-text-secondary)}
+.qbody{flex:1}.ans-wrap{margin-top:4px;line-height:1.8}
+.ans-btn{font:inherit;font-size:12.5px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:3px 14px;cursor:pointer}
+.ans-btn.on{background:var(--green);color:#fff}
+.ans{background:var(--green-bg);border-left:4px solid var(--green);border-radius:var(--border-radius-md);padding:6px 14px;margin:6px 0 0;font-size:14.5px}
+.ans-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:1px;margin-right:8px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;font-size:14.5px}
+.a{white-space:nowrap}
+.an{display:inline-block;min-width:2em;color:var(--green);font-weight:700}
+.alt{font-size:12.5px;margin-left:4px;color:var(--color-text-secondary);white-space:normal}
+.toolbar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.tb-menu{display:none;flex-direction:column;gap:8px;align-items:flex-end}
+.toolbar.open .tb-menu{display:flex}
+.tb-btn{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+.tb-btn.primary{background:#2f5f6e;color:#fff;border:none}
+@media (max-width:640px){.agrid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:24px}.card{padding:16px}}
+@media print{
+  @page{margin:12mm 10mm}
+  body{background:white}
+  .wrap{max-width:100%;padding:0}
+  a{color:inherit;text-decoration:none}
+  .q,.ans{page-break-inside:avoid}
+  .section-header{page-break-before:always;page-break-after:avoid}
+  .section-header.first{page-break-before:auto}
+  .hero{page-break-after:avoid}
+  .toolbar,.ans-bar,.ans-btn{display:none!important}
+  body.print-student .ans-wrap{display:none!important}
+  body.print-teacher .ans{display:block!important}
+  .ans,.instr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{border:none;padding:0}
+}
+.nb{white-space:nowrap}.mark{color:var(--color-text-secondary);font-size:12.5px;white-space:nowrap}
+.info{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:10px 22px;font-size:14.5px}
+.info div{display:flex;align-items:flex-end;white-space:nowrap}.info i{flex:1;border-bottom:1.2px solid var(--color-text-primary);margin:0 4px;height:1.6em}
+.toc{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 24px;margin-bottom:20px}
+.toc-title{font-weight:700;margin-bottom:4px}.toc-item{display:flex;gap:12px;padding:5px 0;color:inherit;text-decoration:none;font-size:14.5px}
+.toc-num{color:var(--accent);font-weight:700}
+.section-header h2 small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-top:2px}
+.section-header .ch{white-space:nowrap}
+@media (max-width:640px){.info{grid-template-columns:1fr 1fr}.wrap{padding:16px 12px 90px}.hero{padding:30px 16px}}
+@media print{.section-header{margin-top:0}.section-header.first{margin-top:14px}body.print-teacher .hero{padding:14px 20px}body.print-teacher .ans{display:inline-block!important;padding:1px 14px;margin:2px 0 0}body.print-teacher .ans-wrap{margin-top:0}body.print-teacher footer{margin-top:10px!important;padding:8px!important}.toc{display:none}.card{margin-bottom:8px}.hero{padding:22px 20px;margin-bottom:14px}.q{font-size:16px;line-height:2.3;padding:12px 0}body.print-teacher .q{font-size:15px;line-height:1.95;padding:6px 0}footer{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <div class="hero-tag">詞語練習</div>
+  <h1>詞語填充練習（中一）</h1>
+  <div class="sub">上學期成語默書　共 30 題　60 分</div>
+  <p>潘SIR中文教室編撰</p>
+</div>
+<div class="card info"><div>姓名：<i></i></div><div>班別：<i></i></div><div>日期：<i></i></div><div>分數：<i></i>／60</div></div>
+<nav class="toc"><div class="toc-title">目錄</div>
+<a class="toc-item" href="#s1"><span class="toc-num">01</span>練習一　第一次默書　9月15日　情緒刻畫</a>
+<a class="toc-item" href="#s2"><span class="toc-num">02</span>練習二　第二次默書　9月29日　心理活動</a>
+<a class="toc-item" href="#s3"><span class="toc-num">03</span>練習三　第三次默書　10月6日　行為舉止</a>
+<a class="toc-item" href="#s4"><span class="toc-num">04</span>練習四　第五次默書　11月3日　待人接物</a>
+<a class="toc-item" href="#s5"><span class="toc-num">05</span>練習五　第六次默書　11月13日　處事方式</a>
+</nav>
+<div class="section-header first" id="s1"><h2>練習一　填充題<small>第一次默書　9月15日　情緒刻畫</small></h2><span class="ch">CHAPTER 01</span></div>
+<div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="card">
+<div class="instr">請根據句子意思，在橫線上填寫默書範圍內的四字成語。（每題2分，共12分）</div>
+<div class="q"><span class="qn">1.</span><div class="qbody"><span class="qt">科學老師<span class="nb"><span class="blank"></span></span>地設計了一系列實驗，希望提高同學學習科學的興趣。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>煞費苦心</b></div></div></div></div>
+<div class="q"><span class="qn">2.</span><div class="qbody"><span class="qt">雖然那場大火已經過去大半年，但住客提起當晚逃生的情形，仍然<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>心有餘悸</b></div></div></div></div>
+<div class="q"><span class="qn">3.</span><div class="qbody"><span class="qt">由於天雨關係，戶外燒烤活動被迫取消，原本興高采烈的同學都變得<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>意興闌珊</b></div></div></div></div>
+<div class="q"><span class="qn">4.</span><div class="qbody"><span class="qt">夜深人靜之際，窗外忽然傳來一陣淒厲的叫聲，令人<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>毛骨悚然</b></div></div></div></div>
+<div class="q"><span class="qn">5.</span><div class="qbody"><span class="qt">李先生曾經是富甲一方的商人，後來投資失利，變得一無所有。如今回想起來，往日的風光就像<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>南柯一夢</b></div></div></div></div>
+<div class="q"><span class="qn">6.</span><div class="qbody"><span class="qt">這位廚師把中式食材與法國菜的烹調方法結合起來，做出來的菜式味道<span class="nb"><span class="blank"></span>，</span>難怪餐廳經常座無虛席。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>妙不可言</b></div></div></div></div>
+</div>
+<div class="section-header" id="s2"><h2>練習二　填充題<small>第二次默書　9月29日　心理活動</small></h2><span class="ch">CHAPTER 02</span></div>
+<div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="card">
+<div class="instr">請根據句子意思，在橫線上填寫默書範圍內的四字成語。（每題2分，共12分）</div>
+<div class="q"><span class="qn">7.</span><div class="qbody"><span class="qt">新校長表示會在校內大力推廣閱讀，成效如何，師生都<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>拭目以待</b></div></div></div></div>
+<div class="q"><span class="qn">8.</span><div class="qbody"><span class="qt">看過其他參賽者的作品後，我才發現自己的畫作十分粗糙，不禁<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>自慚形穢</b></div></div></div></div>
+<div class="q"><span class="qn">9.</span><div class="qbody"><span class="qt">這個網站要求用戶提供身分證號碼和銀行密碼，卻沒有說明用途，顯然<span class="nb"><span class="blank"></span>，</span>大家切勿隨便填寫。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>居心叵測</b></div></div></div></div>
+<div class="q"><span class="qn">10.</span><div class="qbody"><span class="qt">爸爸平日甚少下廚，昨天卻<span class="nb"><span class="blank"></span>，</span>親自為我們煮了一頓豐富的晚餐。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>心血來潮</b></div></div></div></div>
+<div class="q"><span class="qn">11.</span><div class="qbody"><span class="qt">表哥讀書時不肯用功，畢業後求職處處碰壁，如今<span class="nb"><span class="blank"></span>，</span>可惜為時已晚。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>悔不當初</b></div></div></div></div>
+<div class="q"><span class="qn">12.</span><div class="qbody"><span class="qt">姑母得知表弟在外地失蹤後，<span class="nb"><span class="blank"></span>，</span>不知如何是好，幸好有親友陪同她報警求助。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>方寸已亂</b></div></div></div></div>
+</div>
+<div class="section-header" id="s3"><h2>練習三　填充題<small>第三次默書　10月6日　行為舉止</small></h2><span class="ch">CHAPTER 03</span></div>
+<div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="card">
+<div class="instr">請根據句子意思，在橫線上填寫默書範圍內的四字成語。（每題2分，共12分）</div>
+<div class="q"><span class="qn">13.</span><div class="qbody"><span class="qt">會議原定於下午二時開始，主席卻<span class="nb"><span class="blank"></span>，</span>令與會者足足等了半小時。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>姍姍來遲</b></div></div></div></div>
+<div class="q"><span class="qn">14.</span><div class="qbody"><span class="qt">疑犯聲稱案發當晚獨自在家看電視，卻說不出節目的內容，交代的時間也前後矛盾。由於供詞<span class="nb"><span class="blank"></span>，</span>警方決定進一步調查。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>破綻百出</b></div></div></div></div>
+<div class="q"><span class="qn">15.</span><div class="qbody"><span class="qt">得知山區一所小學的校舍遭洪水沖毀後，市民紛紛<span class="nb"><span class="blank"></span>，</span>希望協助該校盡快重建。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>慷慨解囊</b></div></div></div></div>
+<div class="q"><span class="qn">16.</span><div class="qbody"><span class="qt">這次旅行的行程過於緊湊，我們只能<span class="nb"><span class="blank"></span></span>地參觀各個景點，未能深入了解當地的文化。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>走馬看花</b></div></div></div></div>
+<div class="q"><span class="qn">17.</span><div class="qbody"><span class="qt">這名學生屢次違反校規，如今向校長承諾會<span class="nb"><span class="blank"></span>，</span>校長決定給他一次改過自新的機會。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>痛改前非</b></div></div></div></div>
+<div class="q"><span class="qn">18.</span><div class="qbody"><span class="qt">山泥傾瀉發生後，政府隨即派人加固附近的斜坡，希望<span class="nb"><span class="blank"></span>，</span>避免同類意外再次發生。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>亡羊補牢</b></div></div></div></div>
+</div>
+<div class="section-header" id="s4"><h2>練習四　填充題<small>第五次默書　11月3日　待人接物</small></h2><span class="ch">CHAPTER 04</span></div>
+<div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="card">
+<div class="instr">請根據句子意思，在橫線上填寫默書範圍內的四字成語。（每題2分，共12分）</div>
+<div class="q"><span class="qn">19.</span><div class="qbody"><span class="qt">班主任多次勸告志明不要在上課時玩手機，志明卻<span class="nb"><span class="blank"></span>，</span>最終被記缺點一次。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>我行我素</b></div></div></div></div>
+<div class="q"><span class="qn">20.</span><div class="qbody"><span class="qt">法官審理案件時必須<span class="nb"><span class="blank"></span>，</span>不能因被告的身分或地位而有所偏袒。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>一視同仁</b></div></div></div></div>
+<div class="q"><span class="qn">21.</span><div class="qbody"><span class="qt">面對外國傳媒的尖銳提問，發言人態度<span class="nb"><span class="blank"></span>，</span>逐一回應，獲得輿論好評。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>不亢不卑</b></div></div></div></div>
+<div class="q"><span class="qn">22.</span><div class="qbody"><span class="qt">這篇文章只有一兩個錯別字，你卻把它批評得一文不值，未免過於<span class="nb"><span class="blank"></span>。</span></span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>吹毛求疵</b></div></div></div></div>
+<div class="q"><span class="qn">23.</span><div class="qbody"><span class="qt">陳經理為人<span class="nb"><span class="blank"></span>，</span>不論面對上司、下屬還是客戶，都能相處融洽，從不得罪別人。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>八面玲瓏</b></div></div></div></div>
+<div class="q"><span class="qn">24.</span><div class="qbody"><span class="qt">疫情期間，香港市民<span class="nb"><span class="blank"></span>，</span>互相扶持，最終渡過了難關。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>同舟共濟</b></div></div></div></div>
+</div>
+<div class="section-header" id="s5"><h2>練習五　填充題<small>第六次默書　11月13日　處事方式</small></h2><span class="ch">CHAPTER 05</span></div>
+<div class="ans-bar"><span>每題答案已隱藏，可按題目下方「顯示答案」逐題核對。</span><button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button></div>
+<div class="card">
+<div class="instr">請根據句子意思，在橫線上填寫默書範圍內的四字成語。（每題2分，共12分）</div>
+<div class="q"><span class="qn">25.</span><div class="qbody"><span class="qt">學習語文要靠平日積累，如果到考試前夕才匆忙溫習，便無異於<span class="nb"><span class="blank"></span>，</span>成績自然不理想。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>臨渴掘井</b></div></div></div></div>
+<div class="q"><span class="qn">26.</span><div class="qbody"><span class="qt">他做事往往<span class="nb"><span class="blank"></span>，</span>開始時滿腔熱誠，不久便失去耐性，結果一事無成。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>虎頭蛇尾</b></div></div></div></div>
+<div class="q"><span class="qn">27.</span><div class="qbody"><span class="qt">去年有遠足人士因準備不足而被困山上，我們應以此為<span class="nb"><span class="blank"></span>，</span>出發前帶備足夠的食水和通訊工具。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>前車之鑒</b></div></div></div></div>
+<div class="q"><span class="qn">28.</span><div class="qbody"><span class="qt">求職者應該主動發信應徵，如果只在家中<span class="nb"><span class="blank"></span>，</span>等候僱主聯絡，恐怕很難找到工作。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>守株待兔</b></div></div></div></div>
+<div class="q"><span class="qn">29.</span><div class="qbody"><span class="qt">兩家人因為小事爭執多年，如今決定把過往的恩怨<span class="nb"><span class="blank"></span>，</span>從此和睦相處。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>一筆勾銷</b></div></div></div></div>
+<div class="q"><span class="qn">30.</span><div class="qbody"><span class="qt">各間學校的情況不同，如果硬要照抄別校的做法，便如同<span class="nb"><span class="blank"></span>，</span>只會適得其反。</span><div class="ans-wrap"><button type="button" class="ans-btn" onclick="toggleAns(this)">👁 顯示答案</button><div class="ans" hidden><span class="ans-tag">答案</span><b>削足適履</b></div></div></div></div>
+</div>
+<footer style="margin-top:2rem; padding:1.2rem 1.5rem; background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); text-align:center;">
+  <div style="font-size:12px; color:var(--color-text-secondary); line-height:1.9;">
+    <span style="font-weight:500; color:var(--color-text-primary);">© 潘SIR中文教室</span><br>
+    版權歸潘SIR中文教室所有，未經允許，嚴禁以任何形式進行複製、印刷、轉載、轉售、營利或分享。<br>如需使用，請事先取得潘SIR中文教室的書面同意。
+  </div>
+</footer>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <div class="tb-menu">
+    <button type="button" class="tb-btn ans-all" onclick="setAll(!allShown())">👁 全部顯示答案</button>
+    <button type="button" class="tb-btn" onclick="printVersion('student')">🖨 列印學生版（不含答案）</button>
+    <button type="button" class="tb-btn" onclick="printVersion('teacher')">🖨 列印教師版（含答案）</button>
+  </div>
+  <button type="button" class="tb-btn primary" onclick="document.getElementById('toolbar').classList.toggle('open')">⚙ 答案及列印</button>
+</div>
+<script>
+function showOne(w,show){var a=w.querySelector('.ans'),b=w.querySelector('.ans-btn');a.hidden=!show;b.textContent=show?'🙈 隱藏答案':'👁 顯示答案';b.classList.toggle('on',show);}
+function allShown(){return [].every.call(document.querySelectorAll('.ans-wrap .ans'),function(a){return !a.hidden;});}
+function syncAll(){var s=allShown();document.querySelectorAll('.ans-all').forEach(function(b){b.textContent=s?'🙈 全部隱藏答案':'👁 全部顯示答案';});}
+function toggleAns(btn){var w=btn.parentNode;showOne(w,w.querySelector('.ans').hidden);syncAll();}
+function setAll(show){document.querySelectorAll('.ans-wrap').forEach(function(w){showOne(w,show);});syncAll();}
+function printVersion(v){document.body.classList.remove('print-student','print-teacher');document.body.classList.add('print-'+v);var done=function(){document.body.classList.remove('print-student','print-teacher');window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);window.print();}
+</script>
+</body>
+</html>
